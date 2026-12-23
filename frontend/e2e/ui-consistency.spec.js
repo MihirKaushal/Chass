@@ -29,3 +29,28 @@ test("room actions share a hierarchy and customizer navigation remains keyboard 
   await expect(page.getByRole("button", { name: "Play against a bot", exact: true })).toHaveClass(/ui-button--secondary/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
+
+test.describe("with motion allowed", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("the section indicator slides to the new page and settles under its link", async ({ page }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Chass sections" });
+    await nav.getByRole("link", { name: "Rulebook" }).click();
+    await expect(page).toHaveURL(/\/rulebook$/);
+    await expect(page.getByRole("heading", { level: 1, name: "The Chass Rulebook" })).toBeVisible();
+    const current = nav.locator('[aria-current="page"]');
+    await expect(current).toHaveText("Rulebook");
+    await expect(current).toHaveCSS("color", "rgb(255, 255, 255)");
+    await expect.poll(async () => {
+      const [indicator, link] = await Promise.all([
+        nav.locator(".site-nav-indicator").boundingBox(),
+        current.boundingBox(),
+      ]);
+      return Math.abs(indicator.x - link.x) + Math.abs(indicator.width - link.width);
+    }).toBeLessThan(1);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText("Home");
+  });
+});

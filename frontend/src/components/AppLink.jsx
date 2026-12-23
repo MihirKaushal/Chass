@@ -9,9 +9,7 @@ function AppLink({ href, children, onClick, ...props }) {
         onClick?.(event);
         if (!shouldHandleAppLink(event)) return;
         event.preventDefault();
-        if (navigate(href)) {
-          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-        }
+        navigate(href, { scrollToTop: true });
       }}
     >
       {children}

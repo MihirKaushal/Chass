@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SITE_SECTIONS, navigationDestination } from "./siteNavigation.js";
+import { SITE_SECTIONS, initialNavHighlight, navigationDestination } from "./siteNavigation.js";
 import { matchesRulebookSearch } from "./rulebookSearch.js";
 import { SCANNER_REFERENCE } from "./scannerReference.js";
 
@@ -42,4 +42,12 @@ test("rulebook search finds scanner instructions, models, limits and privacy", (
     assert.equal(matchesRulebookSearch(query, SCANNER_REFERENCE), true, query);
   }
   assert.equal(matchesRulebookSearch("scorch", SCANNER_REFERENCE), false);
+});
+
+test("a new page's nav starts on the previous section so its indicator can slide", () => {
+  assert.equal(initialNavHighlight("rulebook", "home"), "home");
+  assert.equal(initialNavHighlight("rulebook", "rulebook"), "rulebook");
+  assert.equal(initialNavHighlight("rulebook", null), "rulebook");
+  assert.equal(initialNavHighlight("rulebook", "game"), "rulebook");
+  assert.equal(initialNavHighlight(undefined, "home"), undefined);
 });

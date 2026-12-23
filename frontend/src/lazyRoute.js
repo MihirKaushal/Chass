@@ -28,3 +28,31 @@ export function importWithReload(
     }
   );
 }
+
+// A lazily loaded page that can also be fetched ahead of a visit. Pass `load`
+// to React.lazy. Once the chunk is in memory, `load` hands it over through a
+// thenable that settles synchronously, which React renders without suspending,
+// so the page appears in the same frame instead of after a loading skeleton.
+export function createRouteLoader(importPage, { importer = importWithReload } = {}) {
+  let loaded = null;
+  let pending = null;
+  const remember = (module) => {
+    loaded = module;
+    return module;
+  };
+  return {
+    // A failed preload is forgotten; the real visit retries with reload recovery.
+    preload() {
+      if (loaded) return Promise.resolve(loaded);
+      pending ??= importPage().then(remember, () => {
+        pending = null;
+        return null;
+      });
+      return pending;
+    },
+    load() {
+      if (loaded) return { then: (resolve) => resolve(loaded) };
+      return importer(importPage).then(remember);
+    },
+  };
+}

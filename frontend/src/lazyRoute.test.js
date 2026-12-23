@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { importWithReload } from "./lazyRoute.js";
+import { createRouteLoader, importWithReload } from "./lazyRoute.js";
 
 function memoryStorage() {
   const values = new Map();
@@ -36,4 +36,31 @@ test("a successful load clears the reload guard", async () => {
   const module = await importWithReload(() => Promise.resolve({ default: "page" }), { storage });
   assert.equal(module.default, "page");
   assert.equal(storage.getItem("chass:chunk-reload"), null);
+});
+
+test("a preloaded page is handed to React synchronously", async () => {
+  const page = { default: "Page" };
+  let imports = 0;
+  const route = createRouteLoader(() => {
+    imports += 1;
+    return Promise.resolve(page);
+  });
+  assert.equal(await route.preload(), page);
+  assert.equal(await route.preload(), page);
+  let received = null;
+  route.load().then((module) => { received = module; });
+  assert.equal(received, page);
+  assert.equal(imports, 1);
+});
+
+test("a failed preload is forgotten so the visit can retry", async () => {
+  let attempts = 0;
+  const page = { default: "Page" };
+  const route = createRouteLoader(
+    () => (++attempts === 1 ? Promise.reject(new Error("offline")) : Promise.resolve(page)),
+    { importer: (importPage) => importPage() },
+  );
+  assert.equal(await route.preload(), null);
+  assert.equal(await route.load(), page);
+  assert.equal(attempts, 2);
 });

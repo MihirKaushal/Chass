@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { routeFromPath, shouldHandleAppLink } from "./routing.js";
+import { routeFromPath, routeKey, shouldAnimateRouteChange, shouldHandleAppLink } from "./routing.js";
 
 test("the Rulebook has a dedicated route", () => {
   assert.deepEqual(routeFromPath("/rulebook"), { name: "rulebook" });
@@ -40,4 +40,30 @@ test("navigation links respect modifier keys, external URLs, downloads, and canc
   assert.equal(shouldHandleAppLink(linkEvent({}, { target: "_blank" }), origin), false);
   assert.equal(shouldHandleAppLink(linkEvent({}, { origin: "https://example.com" }), origin), false);
   assert.equal(shouldHandleAppLink(linkEvent({}, { hasAttribute: () => true }), origin), false);
+});
+
+function transitionEnvironment({ supported = true, reducedMotion = false, hidden = false } = {}) {
+  return {
+    document: {
+      visibilityState: hidden ? "hidden" : "visible",
+      ...(supported ? { startViewTransition() {} } : {}),
+    },
+    matchMedia: (query) => ({ matches: query === "(prefers-reduced-motion: reduce)" && reducedMotion }),
+  };
+}
+
+test("page changes cross-fade only between different pages", () => {
+  const environment = transitionEnvironment();
+  assert.equal(shouldAnimateRouteChange(routeFromPath("/"), routeFromPath("/rulebook"), environment), true);
+  assert.equal(shouldAnimateRouteChange(routeFromPath("/game/a"), routeFromPath("/game/b"), environment), true);
+  assert.equal(shouldAnimateRouteChange(routeFromPath("/customize"), routeFromPath("/customize", "?preset=gambit"), environment), false);
+  assert.equal(routeKey(routeFromPath("/rulebook")), routeKey(routeFromPath("/rulebook/")));
+});
+
+test("page cross-fades respect reduced motion, hidden tabs, and unsupported browsers", () => {
+  const from = routeFromPath("/");
+  const to = routeFromPath("/scanner");
+  assert.equal(shouldAnimateRouteChange(from, to, transitionEnvironment({ reducedMotion: true })), false);
+  assert.equal(shouldAnimateRouteChange(from, to, transitionEnvironment({ hidden: true })), false);
+  assert.equal(shouldAnimateRouteChange(from, to, transitionEnvironment({ supported: false })), false);
 });

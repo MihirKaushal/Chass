@@ -1,13 +1,71 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
 import { shouldHandleAppLink } from "../routing";
-import { SITE_SECTIONS } from "../siteNavigation";
+import { SITE_SECTIONS, initialNavHighlight } from "../siteNavigation";
 import AppLink from "./AppLink";
+
+// Every page mounts its own nav. Remembering which link the previous nav
+// highlighted lets the next one start its indicator there and slide it to the
+// current page instead of jumping.
+let lastHighlightedSection = null;
+
+function placeIndicator(indicator, section) {
+  const link = indicator?.parentElement?.querySelector(`[data-nav-section="${section}"]`);
+  if (!link) return false;
+  indicator.style.width = `${link.offsetWidth}px`;
+  indicator.style.height = `${link.offsetHeight}px`;
+  indicator.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
+  return true;
+}
 
 function SiteNavLinks({ active, onHome, onCustomize, tabs = false }) {
   const actions = { home: onHome, customize: onCustomize };
-  return SITE_SECTIONS.map((section) => {
+  const indicatorRef = useRef(null);
+  const [highlighted, setHighlighted] = useState(() => initialNavHighlight(active, lastHighlightedSection));
+  const highlightedRef = useRef(highlighted);
+  highlightedRef.current = highlighted;
+
+  useLayoutEffect(() => {
+    const indicator = indicatorRef.current;
+    if (!highlighted || !placeIndicator(indicator, highlighted)) return;
+    lastHighlightedSection = highlighted;
+    if (!indicator.dataset.ready) {
+      // Commit the starting position before enabling transitions so the first
+      // placement never animates in from the corner.
+      void indicator.offsetWidth;
+      indicator.dataset.ready = "true";
+    }
+  }, [highlighted]);
+
+  useEffect(() => {
+    if (!active) {
+      lastHighlightedSection = null;
+      return undefined;
+    }
+    if (highlightedRef.current === active) return undefined;
+    const frame = window.requestAnimationFrame(() => setHighlighted(active));
+    return () => window.cancelAnimationFrame(frame);
+  }, [active]);
+
+  useEffect(() => {
+    const indicator = indicatorRef.current;
+    const nav = indicator?.parentElement;
+    if (!nav || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(() => placeIndicator(indicator, highlightedRef.current));
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
+
+  const links = SITE_SECTIONS.map((section) => {
     const current = active === section.id;
     const props = {
-      className: `${tabs ? "tab " : ""}site-nav-button${current ? " active" : ""}`,
+      "data-nav-section": section.id,
+      className: [
+        tabs ? "tab" : "",
+        "site-nav-button",
+        current ? "active" : "",
+        highlighted === section.id ? "is-highlighted" : "",
+      ].filter(Boolean).join(" "),
       "aria-current": current ? "page" : undefined,
     };
     if (actions[section.id]) {
@@ -40,6 +98,13 @@ function SiteNavLinks({ active, onHome, onCustomize, tabs = false }) {
       </AppLink>
     );
   });
+
+  return (
+    <>
+      {active ? <span ref={indicatorRef} className="site-nav-indicator" aria-hidden="true" /> : null}
+      {links}
+    </>
+  );
 }
 
 export default SiteNavLinks;

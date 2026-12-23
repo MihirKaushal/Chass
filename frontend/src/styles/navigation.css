@@ -60,17 +60,85 @@
 
 .site-nav-button {
   transition:
-    color var(--motion-fast),
-    background var(--motion-fast),
-    transform var(--motion-fast),
-    box-shadow var(--motion-fast);
+    color var(--motion-nav),
+    background-color var(--motion-fast),
+    transform var(--motion-fast);
 }
 
 .site-nav-button:hover {
   color: var(--deep);
   background: rgba(99, 179, 237, 0.2);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(26, 54, 93, 0.12);
+}
+
+.site-nav-button:active {
+  transform: scale(0.96);
+}
+
+.site-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(43, 108, 176, 0.3);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.site-nav-indicator[data-ready] {
+  opacity: 1;
+  transition:
+    transform var(--motion-nav),
+    width var(--motion-nav),
+    height var(--motion-nav),
+    background-color var(--motion-fast);
+}
+
+/* Page changes cross-fade while the section nav stays in place, so only its
+   indicator moves. Browsers without View Transitions switch pages instantly. */
+.landing-mode-nav {
+  view-transition-name: site-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-group(site-nav) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(site-nav) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+::view-transition-old(site-nav):only-child {
+  animation: page-nav-fade 200ms ease reverse both;
+  opacity: 1;
+}
+
+::view-transition-new(site-nav):only-child {
+  animation: page-nav-fade 200ms ease both;
+}
+
+@keyframes page-nav-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .site-nav-button:focus-visible {

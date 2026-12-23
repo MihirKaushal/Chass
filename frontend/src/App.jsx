@@ -59,14 +59,33 @@ import PlayPage from "./pages/PlayPage";
 import AbilitySelectionPage, { AbilityHandoffPage } from "./pages/AbilitySelectionPage";
 import { navigate, useNavigationBlocker, useRoute } from "./routing";
 import { customizeSession } from "./customizeSession";
-import { importWithReload } from "./lazyRoute";
+import { createRouteLoader } from "./lazyRoute";
 import { navigationDestination } from "./siteNavigation";
 
 
-// Larger, less common routes (and the bundled rulebook catalog they share) load on demand.
-const CustomizePage = lazy(() => importWithReload(() => import("./pages/CustomizePage")));
-const RulebookPage = lazy(() => importWithReload(() => import("./pages/RulebookPage")));
-const ScannerPage = lazy(() => importWithReload(() => import("./pages/ScannerPage")));
+// Larger, less common routes (and the bundled rulebook catalog they share) load
+// on demand, then quietly in the background once the first page is idle so a
+// later visit opens without a loading frame.
+const customizeRoute = createRouteLoader(() => import("./pages/CustomizePage"));
+const rulebookRoute = createRouteLoader(() => import("./pages/RulebookPage"));
+const scannerRoute = createRouteLoader(() => import("./pages/ScannerPage"));
+const CustomizePage = lazy(customizeRoute.load);
+const RulebookPage = lazy(rulebookRoute.load);
+const ScannerPage = lazy(scannerRoute.load);
+
+function usePreloadedRoutes() {
+  useEffect(() => {
+    const preload = () => {
+      for (const loader of [rulebookRoute, customizeRoute, scannerRoute]) loader.preload();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(preload, { timeout: 4000 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = window.setTimeout(preload, 2000);
+    return () => window.clearTimeout(timer);
+  }, []);
+}
 
 const FINISHED_STATUSES = new Set([
   "checkmate",
@@ -1411,6 +1430,7 @@ function GameWorkspace({ gameId, initialGame = null, onBootstrapConsumed }) {
 
 function App() {
   const route = useRoute();
+  usePreloadedRoutes();
   const bootstrapGamesRef = useRef(new Map());
   const handleBootstrapConsumed = useCallback((gameId) => {
     bootstrapGamesRef.current.delete(gameId);

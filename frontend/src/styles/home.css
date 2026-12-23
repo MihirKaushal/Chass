@@ -100,7 +100,9 @@
   background: rgba(255, 255, 255, 0.48);
 }
 
-.landing-mode-nav > :is(button, a, span) {
+.landing-mode-nav > :is(button, a, span):where(:not(.site-nav-indicator)) {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -118,14 +120,16 @@
   cursor: pointer;
 }
 
-.landing-mode-nav > .active {
+/* The highlighted link is transparent; the sliding indicator behind it draws
+   the pill so the pill can travel between pages. */
+.landing-mode-nav > .is-highlighted,
+.landing-mode-nav > .is-highlighted:hover,
+.landing-mode-nav > .is-highlighted:focus-visible {
   color: white;
-  background: var(--accent);
+  background: transparent;
 }
 
-.landing-mode-nav > .active:hover,
-.landing-mode-nav > .active:focus-visible {
-  color: white;
+.landing-mode-nav:has(> .is-highlighted:is(:hover, :focus-visible)) > .site-nav-indicator {
   background: #245f9e;
 }
 
