@@ -353,7 +353,7 @@ test("scan details start collapsed and distinguish server wait from inference", 
   assert.doesNotMatch(html, /<details[^>]* open|Review complete|Active review time/);
 });
 
-test("rulebook performance opens by default and explains metrics without implying board accuracy", async () => {
+test("rulebook performance starts collapsed and explains metrics without implying board accuracy", async () => {
   const html = await markup("/src/components/scanner/ScannerPerformance.jsx");
   assert.match(html, /97\.95%/);
   assert.match(html, /This is not whole-board accuracy/);
@@ -386,5 +386,6 @@ test("rulebook performance opens by default and explains metrics without implyin
   assert.match(html, /duplicate photos removed and labels and orientation corrected/);
   assert.match(html, /regression results, not a fresh test/);
   assert.match(html, /not calibrated probabilities/);
-  assert.match(html, /<details[^>]*scanner-performance[^>]* open/);
+  assert.match(html, /<details[^>]*scanner-performance/);
+  assert.doesNotMatch(html, /<details[^>]*scanner-performance[^>]* open/);
 });

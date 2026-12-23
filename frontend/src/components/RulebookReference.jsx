@@ -60,19 +60,34 @@ function ConfiguredParameterList({ parameters, markDefaults = false }) {
   );
 }
 
+function linkedToSection(id) {
+  return Boolean(id) && typeof window !== "undefined" && window.location.hash === `#${id}`;
+}
+
 function RulebookSection({
   id,
   title: heading,
   description,
   className = "",
   revealKey = "",
+  defaultOpen = true,
   children,
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(() => defaultOpen || linkedToSection(id));
 
   useEffect(() => {
     if (revealKey) setOpen(true);
   }, [revealKey]);
+
+  // A collapsed section still opens when a section link or shared URL points at it.
+  useEffect(() => {
+    if (!id) return undefined;
+    const revealLinkedSection = () => {
+      if (linkedToSection(id)) setOpen(true);
+    };
+    window.addEventListener("hashchange", revealLinkedSection);
+    return () => window.removeEventListener("hashchange", revealLinkedSection);
+  }, [id]);
 
   return (
     <Disclosure
@@ -197,14 +212,14 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
         <div className="rulebook-reference-heading">
           <PageHeading className="rulebook-hero-copy" title="The Chass Rulebook" description="Learn how the pieces, rules, engines, and scanner work." />
           <nav aria-label="Rulebook sections">
+            <a href="#rulebook-pieces">Pieces</a>
+            <a href="#rulebook-victory">Win Conditions</a>
+            <a href="#rulebook-abilities">Abilities</a>
+            <a href="#rulebook-custom-rules">Custom Rules</a>
+            <a href="#rulebook-gambit">Gambit</a>
             <a href="#rulebook-match-analysis">Match Analysis</a>
             <a href="#rulebook-bots">Chess Bots</a>
             <a href="#rulebook-scanner">Board Scanner</a>
-            <a href="#rulebook-pieces">Pieces</a>
-            <a href="#rulebook-victory">Win Conditions</a>
-            <a href="#rulebook-custom-rules">Custom Rules</a>
-            <a href="#rulebook-abilities">Abilities</a>
-            <a href="#rulebook-gambit">Gambit</a>
           </nav>
         </div>
         <div className="rulebook-search-column">
@@ -237,6 +252,90 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
           <DefaultMarker visible /> Starting value; editable in the Game Customizer.
         </p>
       ) : null}
+
+      <RulebookSection id="rulebook-pieces" title="Piece Encyclopedia" description="Movement, value, and special behavior." revealKey={revealKey}>
+        <div className="rulebook-entry-grid">
+          {visiblePieces.map((effectivePiece) => (
+            <details className="rulebook-entry" key={effectivePiece.type}>
+              <summary>
+                <span className="entry-icon"><PieceGlyph type={effectivePiece.type} color="black" symbol={effectivePiece.symbols.black || effectivePiece.icon} /></span>
+                <span><strong>{effectivePiece.name}</strong><small>{effectivePiece.isCustom ? "Custom Piece" : "Classic Piece"}</small></span>
+                <b>
+                  <span>{draft.pointValues[effectivePiece.type] ?? 0} pts</span>
+                  <DefaultMarker visible={markDefaults} />
+                </b>
+              </summary>
+              <p>{effectivePiece.description}</p>
+              <h4>Movement</h4>
+              <p>{effectivePiece.movement}</p>
+              <ConfiguredParameterList
+                parameters={effectivePiece.configuredParameters}
+                markDefaults={markDefaults}
+              />
+              {effectivePiece.rules.length ? <ul>{effectivePiece.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul> : null}
+            </details>
+          ))}
+        </div>
+        {!visiblePieces.length ? <EmptyState className="rulebook-empty">No matching pieces in this configuration.</EmptyState> : null}
+      </RulebookSection>
+
+      <RulebookSection id="rulebook-victory" title="Win Conditions" description="What ends a match and decides its result." revealKey={revealKey}>
+        <div className="rulebook-strip">
+          {visibleVictoryModes.map((mode) => <div key={mode.id}><i>{mode.icon}</i><strong>{mode.name}</strong><p>{mode.summary}</p></div>)}
+        </div>
+        {!visibleVictoryModes.length ? <EmptyState className="rulebook-empty">No matching win conditions in this configuration.</EmptyState> : null}
+      </RulebookSection>
+
+      <RulebookSection id="rulebook-abilities" title="Special Ability Codex" description="Each player privately chooses the configured number of enabled abilities." revealKey={revealKey}>
+        <div className="rulebook-entry-grid">
+          {visibleAbilities.map((effectiveAbility) => (
+            <details className="rulebook-entry ability-entry" key={effectiveAbility.id}>
+              <summary><span className="entry-icon">{effectiveAbility.icon}</span><span><strong>{effectiveAbility.name}</strong><small>Player ability</small></span></summary>
+              <p>{effectiveAbility.summary}</p>
+              <ConfiguredParameterList
+                parameters={effectiveAbility.configuredParameters}
+                markDefaults={markDefaults}
+              />
+              <ul>{effectiveAbility.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+            </details>
+          ))}
+        </div>
+        {!visibleAbilities.length ? <EmptyState className="rulebook-empty">No matching abilities in this configuration.</EmptyState> : null}
+      </RulebookSection>
+
+      <RulebookSection title="Turns And Countdowns" description="How timed effects are counted." className="countdown-reference" revealKey={revealKey}>
+        {showCountdowns
+          ? <p>{countdownCopy}</p>
+          : <EmptyState className="rulebook-empty">No matching countdown rules in this configuration.</EmptyState>}
+      </RulebookSection>
+
+      <RulebookSection id="rulebook-custom-rules" title="Custom Rules" description="Optional board-wide systems that work with any compatible match." revealKey={revealKey}>
+        {showAffinity ? <div className="rulebook-gambit-copy">
+          <div>
+            <h4>Affinity Squares</h4>
+            <p>The board marks a configurable group of centered squares, divided equally between both colors.</p>
+            <p>Hold the configured number of your assigned squares through the opponent&apos;s turn to earn one command point.</p>
+            <p>Spend one point for a Pawn, two to evolve a Pawn, or three for a Rook. A command uses the normal turn and must leave the King safe.</p>
+            <p>Marked center squares must begin empty; only Barricades may start there.</p>
+          </div>
+          <div>
+            <h4>Configuration</h4>
+            <p><strong>Affinity squares:</strong> {draft.customRules.affinitySquareCount} total. <DefaultMarker visible={markDefaults} /></p>
+            <p><strong>Squares required:</strong> {draft.customRules.affinityControlRequired} per player. <DefaultMarker visible={markDefaults} /></p>
+            <p><strong>Command point cap:</strong> {draft.customRules.commandPointCap}. <DefaultMarker visible={markDefaults} /> This limits how many unused points a player may save.</p>
+          </div>
+        </div> : <EmptyState className="rulebook-empty">No matching custom rules in this configuration.</EmptyState>}
+      </RulebookSection>
+
+      <RulebookSection id="rulebook-gambit" title={`${catalog.gambit.icon} ${catalog.gambit.name}`} description={catalog.gambit.summary} revealKey={revealKey}>
+        {showGambit ? <div className="rulebook-gambit-copy">
+          <ol>{catalog.gambit.details.map((detail) => <li key={detail}>{detail}</li>)}</ol>
+          <div>
+            <h4>Draft Gambit</h4>
+            <ol>{catalog.gambit.draftDetails.map((detail) => <li key={detail}>{detail}</li>)}</ol>
+          </div>
+        </div> : <EmptyState className="rulebook-empty">No matching Gambit rules in this configuration.</EmptyState>}
+      </RulebookSection>
 
       <RulebookSection id="rulebook-match-analysis" title="Match Analysis" description="How Chass selects an engine and where each estimate is reliable." revealKey={revealKey}>
         {showAnalysisEngines ? (
@@ -293,6 +392,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
         title={SCANNER_REFERENCE.title}
         description={SCANNER_REFERENCE.description}
         revealKey={revealKey}
+        defaultOpen={false}
       >
         {showScanner ? (
           <>
@@ -313,90 +413,6 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
             </AppLink>
           </>
         ) : <EmptyState className="rulebook-empty">No matching Board Scanner reference.</EmptyState>}
-      </RulebookSection>
-
-      <RulebookSection id="rulebook-pieces" title="Piece Encyclopedia" description="Movement, value, and special behavior." revealKey={revealKey}>
-        <div className="rulebook-entry-grid">
-          {visiblePieces.map((effectivePiece) => (
-            <details className="rulebook-entry" key={effectivePiece.type}>
-              <summary>
-                <span className="entry-icon"><PieceGlyph type={effectivePiece.type} color="black" symbol={effectivePiece.symbols.black || effectivePiece.icon} /></span>
-                <span><strong>{effectivePiece.name}</strong><small>{effectivePiece.isCustom ? "Custom Piece" : "Classic Piece"}</small></span>
-                <b>
-                  <span>{draft.pointValues[effectivePiece.type] ?? 0} pts</span>
-                  <DefaultMarker visible={markDefaults} />
-                </b>
-              </summary>
-              <p>{effectivePiece.description}</p>
-              <h4>Movement</h4>
-              <p>{effectivePiece.movement}</p>
-              <ConfiguredParameterList
-                parameters={effectivePiece.configuredParameters}
-                markDefaults={markDefaults}
-              />
-              {effectivePiece.rules.length ? <ul>{effectivePiece.rules.map((rule) => <li key={rule}>{rule}</li>)}</ul> : null}
-            </details>
-          ))}
-        </div>
-        {!visiblePieces.length ? <EmptyState className="rulebook-empty">No matching pieces in this configuration.</EmptyState> : null}
-      </RulebookSection>
-
-      <RulebookSection id="rulebook-victory" title="Win Conditions" description="What ends a match and decides its result." revealKey={revealKey}>
-        <div className="rulebook-strip">
-          {visibleVictoryModes.map((mode) => <div key={mode.id}><i>{mode.icon}</i><strong>{mode.name}</strong><p>{mode.summary}</p></div>)}
-        </div>
-        {!visibleVictoryModes.length ? <EmptyState className="rulebook-empty">No matching win conditions in this configuration.</EmptyState> : null}
-      </RulebookSection>
-
-      <RulebookSection id="rulebook-custom-rules" title="Custom Rules" description="Optional board-wide systems that work with any compatible match." revealKey={revealKey}>
-        {showAffinity ? <div className="rulebook-gambit-copy">
-          <div>
-            <h4>Affinity Squares</h4>
-            <p>The board marks a configurable group of centered squares, divided equally between both colors.</p>
-            <p>Hold the configured number of your assigned squares through the opponent&apos;s turn to earn one command point.</p>
-            <p>Spend one point for a Pawn, two to evolve a Pawn, or three for a Rook. A command uses the normal turn and must leave the King safe.</p>
-            <p>Marked center squares must begin empty; only Barricades may start there.</p>
-          </div>
-          <div>
-            <h4>Configuration</h4>
-            <p><strong>Affinity squares:</strong> {draft.customRules.affinitySquareCount} total. <DefaultMarker visible={markDefaults} /></p>
-            <p><strong>Squares required:</strong> {draft.customRules.affinityControlRequired} per player. <DefaultMarker visible={markDefaults} /></p>
-            <p><strong>Command point cap:</strong> {draft.customRules.commandPointCap}. <DefaultMarker visible={markDefaults} /> This limits how many unused points a player may save.</p>
-          </div>
-        </div> : <EmptyState className="rulebook-empty">No matching custom rules in this configuration.</EmptyState>}
-      </RulebookSection>
-
-      <RulebookSection id="rulebook-abilities" title="Special Ability Codex" description="Each player privately chooses the configured number of enabled abilities." revealKey={revealKey}>
-        <div className="rulebook-entry-grid">
-          {visibleAbilities.map((effectiveAbility) => (
-            <details className="rulebook-entry ability-entry" key={effectiveAbility.id}>
-              <summary><span className="entry-icon">{effectiveAbility.icon}</span><span><strong>{effectiveAbility.name}</strong><small>Player ability</small></span></summary>
-              <p>{effectiveAbility.summary}</p>
-              <ConfiguredParameterList
-                parameters={effectiveAbility.configuredParameters}
-                markDefaults={markDefaults}
-              />
-              <ul>{effectiveAbility.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-            </details>
-          ))}
-        </div>
-        {!visibleAbilities.length ? <EmptyState className="rulebook-empty">No matching abilities in this configuration.</EmptyState> : null}
-      </RulebookSection>
-
-      <RulebookSection id="rulebook-gambit" title={`${catalog.gambit.icon} ${catalog.gambit.name}`} description={catalog.gambit.summary} revealKey={revealKey}>
-        {showGambit ? <div className="rulebook-gambit-copy">
-          <ol>{catalog.gambit.details.map((detail) => <li key={detail}>{detail}</li>)}</ol>
-          <div>
-            <h4>Draft Gambit</h4>
-            <ol>{catalog.gambit.draftDetails.map((detail) => <li key={detail}>{detail}</li>)}</ol>
-          </div>
-        </div> : <EmptyState className="rulebook-empty">No matching Gambit rules in this configuration.</EmptyState>}
-      </RulebookSection>
-
-      <RulebookSection title="Turns And Countdowns" description="How timed effects are counted." className="countdown-reference" revealKey={revealKey}>
-        {showCountdowns
-          ? <p>{countdownCopy}</p>
-          : <EmptyState className="rulebook-empty">No matching countdown rules in this configuration.</EmptyState>}
       </RulebookSection>
     </section>
   );

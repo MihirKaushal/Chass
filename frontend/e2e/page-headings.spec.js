@@ -1,7 +1,18 @@
 import { test, expect } from "@playwright/test";
 
-test("scanner benchmarks open by default and can still be collapsed", async ({ page }) => {
-  await page.goto("/rulebook#rulebook-scanner");
+test("scanner reference sits last, starts collapsed, and opens from its section link", async ({ page }) => {
+  await page.goto("/rulebook");
+  await expect.poll(() => page.locator(".rulebook-reference > details.rulebook-section").evaluateAll(
+    (sections) => sections.map((section) => section.id).filter(Boolean)
+  )).toEqual([
+    "rulebook-pieces", "rulebook-victory", "rulebook-abilities", "rulebook-custom-rules",
+    "rulebook-gambit", "rulebook-match-analysis", "rulebook-bots", "rulebook-scanner",
+  ]);
+  const scanner = page.locator("#rulebook-scanner");
+  await expect(scanner).not.toHaveAttribute("open");
+  await expect(page.locator("#rulebook-pieces")).toHaveAttribute("open", "");
+  await page.getByRole("navigation", { name: "Rulebook sections" }).getByRole("link", { name: "Board Scanner" }).click();
+  await expect(scanner).toHaveAttribute("open", "");
   const cards = page.locator(".scanner-reference-grid > article");
   await expect(cards).toHaveCount(4);
   await expect(cards.locator(".scanner-reference-step")).toHaveText(["Step 1", "Step 2", "Step 3", "Step 4"]);
@@ -18,15 +29,21 @@ test("scanner benchmarks open by default and can still be collapsed", async ({ p
     expect(new Set(bounds.map((item) => item.x)).size).toBe(1);
   }
   const panel = page.locator(".scanner-performance");
-  await expect(panel).toHaveAttribute("open", "");
-  await expect(panel.getByText("Finding is not the same as identifying.", { exact: true })).toBeVisible();
+  await expect(panel).not.toHaveAttribute("open");
   const toggle = panel.locator(":scope > summary");
   await toggle.click();
-  await expect(panel).not.toHaveAttribute("open");
-  await toggle.click();
   await expect(panel).toHaveAttribute("open", "");
+  await expect(panel.getByText("Finding is not the same as identifying.", { exact: true })).toBeVisible();
   await expect(panel.locator(".scanner-benchmark-chart > li")).toHaveCount(4);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await toggle.click();
+  await expect(panel).not.toHaveAttribute("open");
+});
+
+test("a shared link to the scanner section opens it on arrival", async ({ page }) => {
+  await page.goto("/rulebook#rulebook-scanner");
+  await expect(page.locator("#rulebook-scanner")).toHaveAttribute("open", "");
+  await expect(page.locator(".scanner-performance")).not.toHaveAttribute("open");
 });
 
 test("page headings share a clear hierarchy without redundant labels", async ({ page }, testInfo) => {

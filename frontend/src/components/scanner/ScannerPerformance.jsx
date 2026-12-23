@@ -15,7 +15,7 @@ const versionDescriptions = {
 };
 
 export default function ScannerPerformance() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const outcomes = [
     { label: "Correct type and color", count: data.correctAll, tone: "correct" },
     { label: "Located, wrong label", count: data.located - data.correctAll, tone: "wrong" },
