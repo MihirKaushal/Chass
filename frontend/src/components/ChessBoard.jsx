@@ -345,7 +345,6 @@ function ChessBoard({
               isObjectiveSquare ? "objective-square" : "",
               editableRowSet.has(rowIndex) ? "deployment-zone" : "",
               foggedRowSet.has(rowIndex) ? "fogged-square" : "",
-              piece?.isCustom ? "custom-square" : "",
               terrainFeature?.kind === "scorched" ? "scorched-square" : "",
               !interactive ? "readonly" : "",
             ]

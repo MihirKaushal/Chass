@@ -460,24 +460,12 @@
 }
 
 .studio-piece.custom {
-  color: #805600;
-  border-color: rgba(184, 121, 24, 0.8);
-  background: rgba(255, 208, 105, 0.24);
-}
-
-.studio-piece.piece-white.custom {
-  color: #9a6500;
-  background: rgba(255, 244, 208, 0.78);
-}
-
-.studio-piece.piece-black.custom {
-  color: #102a4c;
-  background: rgba(184, 121, 24, 0.3);
+  border-color: rgba(176, 122, 26, 0.62);
 }
 
 .studio-piece.piece-neutral {
   color: #5f4b2b;
-  background: rgba(234, 216, 181, 0.88);
+  border-color: rgba(95, 75, 43, 0.6);
 }
 
 .studio-rank,
@@ -1263,6 +1251,11 @@ details[open] > summary > .disclosure-arrow {
   color: white;
   border-color: var(--accent);
   background: var(--accent);
+}
+
+/* On the filled button a pale body would merge with the white ink. */
+.piece-color-tools button.active .piece-glyph-custom {
+  --piece-paper: transparent;
 }
 
 .fixed-piece-note {

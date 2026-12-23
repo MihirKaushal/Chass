@@ -1,79 +1,131 @@
-const CUSTOM_VISUALS = new Set([
-  "maharani",
-  "catapult",
-  "barricade",
-  "hypnotizer",
-  "diplomat",
-  "cannibal",
-  "elephant",
-]);
+import { useId } from "react";
 
-function CustomPieceMark({ type }) {
-  if (type === "maharani") {
+// Custom pieces are drawn to sit beside the classic Unicode glyphs as one set:
+// each stands on the same pedestal, White is a pale body with a dark outline,
+// and Black is solid with its inner details cut out, exactly like ♖ and ♜.
+// Shapes use a 64-unit grid; "body" paths are filled silhouettes drawn back to
+// front, and "details" are inner lines or dots (`dot: true`) drawn on top.
+const BASE = "M13.5 56.5h37a2 2 0 0 0 2-2v-1a4 4 0 0 0-4-4h-33a4 4 0 0 0-4 4v1a2 2 0 0 0 2 2Z";
+
+function collar(y, half = 9.5) {
+  return `M${32 - half} ${y}h${half * 2}a2 2 0 0 1 0 4h-${half * 2}a2 2 0 0 1 0-4Z`;
+}
+
+function circle(cx, cy, r) {
+  return `M${cx} ${cy - r}a${r} ${r} 0 1 1 0 ${r * 2}a${r} ${r} 0 1 1 0-${r * 2}Z`;
+}
+
+const CUSTOM_PIECE_ART = {
+  // A royal onion dome marked with the Maharani's star.
+  maharani: {
+    body: [
+      BASE,
+      "M20.5 49.5C22.5 43 25.5 38.5 27 34h10c1.5 4.5 4.5 9 6.5 15.5Z",
+      collar(30, 10.5),
+      "M24.5 30C15 27 15 17.5 24 13 28 11 31 9 32 6c1 3 4 5 8 7 9 4.5 9 14-.5 17Z",
+      circle(32, 4.4, 2.2),
+    ],
+    details: [
+      { d: "M32 14.5l1.7 4.6 4.6 1.7-4.6 1.7L32 27.2l-1.7-4.7-4.6-1.7 4.6-1.7Z", dot: true },
+      { d: "M25.5 43.5h13" },
+    ],
+  },
+  // A wheeled siege frame with a loaded throwing arm.
+  catapult: {
+    body: [
+      "M22 44l9-19h4l9 19h-5.5L33 31l-5.5 13Z",
+      "M16.8 34.4L43.8 14.4l2.4 3.2-27 20Z",
+      "M40.5 13.5c1.5 4.5 7 6 10.5 2.5Z",
+      circle(47, 9.5, 4),
+      "M12 42h40a2.5 2.5 0 0 1 0 5H12a2.5 2.5 0 0 1 0-5Z",
+      circle(19, 50, 6.5),
+      circle(45, 50, 6.5),
+    ],
+    details: [
+      { d: circle(19, 50, 1.8), dot: true },
+      { d: circle(45, 50, 1.8), dot: true },
+      { d: circle(32.2, 27.5, 1.5), dot: true },
+    ],
+  },
+  // A neutral stone wall.
+  barricade: {
+    body: ["M12 15h40a3 3 0 0 1 3 3v35a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V18a3 3 0 0 1 3-3Z"],
+    details: [{ d: "M9 26.5h46M9 38h46M21 15v11.5M43 15v11.5M32 26.5V38M20 38v18M44 38v18" }],
+  },
+  // A hypnotic spiral medallion on a stand.
+  hypnotizer: {
+    body: [BASE, "M24 49.5c2-6 4-10 4.5-15h7c.5 5 2.5 9 4.5 15Z", collar(31.5, 8), circle(32, 18, 13)],
+    details: [{ d: "M31 18a2 2 0 0 1 4 0a4 4 0 0 1-8 0a6 6 0 0 1 12 0a8 8 0 0 1-16 0" }],
+  },
+  // A protective shield bearing an olive branch: it cannot capture or be captured.
+  diplomat: {
+    body: [
+      BASE,
+      "M25 49.5c1.5-3 3-5 3.5-8h7c.5 3 2 5 3.5 8Z",
+      "M32 6.5c5.5 3 11 4.2 15.5 4.2 0 15.5-4 25.5-15.5 31.8C20.5 36.2 16.5 26.2 16.5 10.7c4.5 0 10-1.2 15.5-4.2Z",
+    ],
+    details: [
+      { d: "M27 35c2.5-7 5.5-13.5 10-21" },
+      {
+        d: "M29.3 29c-4.2-.2-6.6-2.6-7.3-5.6 3.8.1 6.3 2.2 7.3 5.6ZM32.3 22.6c-3.8-1-5.4-3.8-5.4-6.8 3.5.7 5.5 3.3 5.4 6.8ZM31 27.6c3.6-1.3 6.5-.5 8.4 1.8-3.4 1.4-6.4.6-8.4-1.8ZM34.3 21c3.2-1.9 6.3-1.6 8.6.4-3 2-6.2 1.8-8.6-.4Z",
+        dot: true,
+      },
+    ],
+  },
+  // A rounded head with a bite taken out of it: it consumes other pieces.
+  cannibal: {
+    body: [
+      BASE,
+      "M23 49.5c1-7 4-11.5 6-15h6c2 3.5 5 8 6 15Z",
+      collar(30.5, 8),
+      "M31 8A3.2 3.2 0 0 0 33.6 12.9 3.2 3.2 0 0 0 38.3 15.6 3.2 3.2 0 0 0 43 18 11 11 0 1 1 31 8Z",
+    ],
+    details: [{ d: "M27 43.5h10" }],
+  },
+  // An elephant head in profile, the way the Knight is a horse head.
+  elephant: {
+    body: [
+      BASE,
+      "M21.5 49.5c1-4 3-7.5 5.5-10h13c2.5 2.5 4.5 6 5.5 10Z",
+      "M30 8.5C37 7.5 43 10 45.5 14 50 14 53 18 53 25 53 33 48.5 38.5 42 40H27C24.5 38 22.5 35.5 21 33 19 36 17.5 40 16.5 44 16 46.5 14.5 48.5 12 48.5 9.5 48.5 8.5 46 10 44.5 10 38 11 30 13 24 15 15 21 9.5 30 8.5Z",
+    ],
+    details: [
+      { d: "M42.5 13.5c-3.5 7-4 16-1.5 24.5" },
+      { d: circle(25.5, 19.5, 1.8), dot: true },
+      { d: "M23.5 34c.3 3.5 2.5 5.8 6 6.6" },
+    ],
+  },
+};
+
+export const CUSTOM_PIECE_TYPES = Object.freeze(Object.keys(CUSTOM_PIECE_ART));
+
+function ArtDetail({ detail, color }) {
+  return detail.dot
+    ? <path d={detail.d} className="piece-art-dot" fill={color} />
+    : <path d={detail.d} className="piece-art-line" stroke={color} />;
+}
+
+function CustomPieceMark({ type, solid }) {
+  const art = CUSTOM_PIECE_ART[type];
+  const maskId = `piece-cutout-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const bodies = art.body.map((d) => <path key={d} d={d} />);
+
+  if (solid) {
     return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M10 48h44l-4 8H14l-4-8Zm3-28 11 10 8-18 8 18 11-10-4 24H17l-4-24Z" />
-        <circle cx="13" cy="18" r="4" /><circle cx="32" cy="9" r="4" /><circle cx="51" cy="18" r="4" />
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
+          <rect x="-8" y="-8" width="80" height="80" fill="#fff" />
+          {art.details.map((detail) => <ArtDetail key={detail.d} detail={detail} color="#000" />)}
+        </mask>
+        <g className="piece-art-body" mask={`url(#${maskId})`}>{bodies}</g>
       </svg>
     );
   }
-  if (type === "catapult") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="19" cy="48" r="8" /><circle cx="45" cy="48" r="8" />
-        <path d="M14 43h37M23 41l18-25 5 4-18 25M40 14l10 3-4 9-10-4Z" />
-      </svg>
-    );
-  }
-  if (type === "barricade") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M8 14h48v40H8zM8 27h48M8 40h48M20 14v13M43 14v13M31 27v13M19 40v14M44 40v14" />
-      </svg>
-    );
-  }
-  if (type === "hypnotizer") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 7c15 0 25 10 25 24S47 56 32 56 7 47 7 33 16 11 29 11s20 8 20 19-8 18-18 18-16-7-16-15 6-14 14-14 12 5 12 11-5 10-10 10-8-3-8-7 3-7 7-7" />
-      </svg>
-    );
-  }
-  if (type === "diplomat") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="24" r="16" />
-        <path d="M16 24h32M19 15c8 4 18 4 26 0M19 33c8-4 18-4 26 0" />
-        <path d="M32 8c6 5 9 10 9 16s-3 12-9 16c-6-4-9-10-9-16s3-11 9-16Z" />
-        <path d="M27 40v7h-8l-4 9h34l-4-9h-8v-7" />
-      </svg>
-    );
-  }
-  if (type === "cannibal") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M13 19c5-11 33-11 38 0v21c0 11-8 18-19 18S13 51 13 40V19Z" />
-        <path d="m20 25 7 3M44 25l-7 3" />
-        <path d="M17 37c4-8 26-8 30 0-2 11-8 17-15 17s-13-6-15-17Z" />
-        <path d="m19 37 5 8 4-10 4 10 4-10 4 10 5-8" />
-      </svg>
-    );
-  }
-  if (type === "elephant") {
-    return (
-      <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M24 20c-5-9-15-9-19 0-5 11 2 23 18 23M40 20c5-9 15-9 19 0 5 11-2 23-18 23" />
-        <path d="M23 18c2-7 16-7 18 0l2 16c0 6-5 11-11 11s-11-5-11-11l2-16Z" />
-        <path d="M32 34v18c0 5 3 8 7 8s7-3 7-7" />
-        <path d="M24 35c-4 4-4 9-1 13M40 35c4 4 4 9 1 13" />
-        <circle cx="27" cy="27" r="2" /><circle cx="37" cy="27" r="2" />
-      </svg>
-    );
-  }
+
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M32 8v48M19 15c0 10 5 16 13 17-8 1-13 7-13 17M45 15c0 10-5 16-13 17 8 1 13 7 13 17M12 20c7 0 12-3 15-9M52 20c-7 0-12-3-15-9M14 50h36" />
-      <circle cx="32" cy="32" r="6" />
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <g className="piece-art-body">{bodies}</g>
+      {art.details.map((detail) => <ArtDetail key={detail.d} detail={detail} color="currentColor" />)}
     </svg>
   );
 }
@@ -82,16 +134,17 @@ function PieceGlyph({ piece, type, color, symbol, className = "" }) {
   const pieceType = type || piece?.type;
   const pieceColor = color || piece?.color || "neutral";
   const fallback = symbol || piece?.symbol || piece?.icon || "?";
+  const custom = Object.hasOwn(CUSTOM_PIECE_ART, pieceType);
   const classes = [
     "piece-glyph",
-    CUSTOM_VISUALS.has(pieceType) ? "piece-glyph-custom" : "piece-glyph-classic",
+    custom ? "piece-glyph-custom" : "piece-glyph-classic",
     `piece-glyph-${pieceColor}`,
     className,
   ].filter(Boolean).join(" ");
 
   return (
     <span className={classes} aria-hidden="true">
-      {CUSTOM_VISUALS.has(pieceType) ? <CustomPieceMark type={pieceType} /> : fallback}
+      {custom ? <CustomPieceMark type={pieceType} solid={pieceColor === "black"} /> : fallback}
     </span>
   );
 }
