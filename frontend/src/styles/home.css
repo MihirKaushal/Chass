@@ -85,6 +85,23 @@
   }
 }
 
+/* When the section nav cannot share its row with the corner logo, the logo
+   moves beside the title instead so it never covers a link. */
+@media (max-width: 640px) {
+  .landing-brand-mark {
+    position: relative;
+    top: auto;
+    right: auto;
+    float: right;
+    width: 4.25rem;
+    margin: 0.7rem 0.55rem 0.5rem 0.9rem;
+  }
+
+  .home-page .mode-choice-grid {
+    clear: both;
+  }
+}
+
 .landing-mode-nav {
   position: relative;
   z-index: 2;

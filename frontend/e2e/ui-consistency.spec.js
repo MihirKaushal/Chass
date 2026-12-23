@@ -54,3 +54,24 @@ test.describe("with motion allowed", () => {
     await expect(nav.locator('[aria-current="page"]')).toHaveText("Home");
   });
 });
+
+test("the Home logo never covers the section links or the title", async ({ page }) => {
+  for (const width of [320, 390, 640, 768, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const overlaps = await page.evaluate(() => {
+      const mark = document.querySelector(".landing-brand-mark").getBoundingClientRect();
+      const hit = (box) => box.left < mark.right && mark.left < box.right && box.top < mark.bottom && mark.top < box.bottom;
+      const textBoxes = (element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return [...range.getClientRects()];
+      };
+      return [
+        ...document.querySelectorAll(".landing-mode-nav > [data-nav-section], .landing-copy h1"),
+      ].filter((element) => textBoxes(element).some(hit) || (element.matches("a, span") && hit(element.getBoundingClientRect())))
+        .map((element) => element.textContent);
+    });
+    expect(overlaps, `width ${width}`).toEqual([]);
+  }
+});
