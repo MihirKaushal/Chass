@@ -644,19 +644,10 @@
   stroke: none;
 }
 
-.piece-optimistic {
-  animation: optimistic-piece-arrival 180ms ease-out both;
-}
-
-@keyframes optimistic-piece-arrival {
-  from {
-    opacity: 0.45;
-    transform: scale(0.82);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+/* A moving piece travels above the squares it crosses. */
+.piece[data-sliding] {
+  position: relative;
+  z-index: 20;
 }
 
 .square:hover .piece {

@@ -1,12 +1,59 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { boardFileLabel, boardSquareLabel } from "../boardGeometry";
 import { pieceTapIntent } from "../pieceTap";
+import { boardPieceMoves, slideDuration } from "../pieceMotion";
 import { boardActionsWithStandardMovePriority } from "../specialActionSelection";
 import PieceGlyph from "./PieceGlyph";
 import PieceTooltip from "./PieceTooltip";
 
 const DOUBLE_TAP_WINDOW_MS = 500;
+const SLIDE_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+// Slides each piece that changed squares from where it was drawn last render to
+// where it is now. Runs before paint, so the piece never flashes at its new square.
+function motionAllowed(element) {
+  return typeof element?.animate === "function"
+    && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+}
+
+function usePieceSlides(gridRef, board, boardFlipped) {
+  const previousBoardRef = useRef(board);
+  const previousFlipRef = useRef(boardFlipped);
+  useLayoutEffect(() => {
+    const previousBoard = previousBoardRef.current;
+    const flipped = previousFlipRef.current !== boardFlipped;
+    previousBoardRef.current = board;
+    previousFlipRef.current = boardFlipped;
+    const grid = gridRef.current;
+    if (!motionAllowed(grid)) return;
+    // Turning the board mirrors every square at once; a short fade reads as
+    // one change instead of pieces teleporting.
+    if (flipped) {
+      grid.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
+      return;
+    }
+    for (const { pieceId, from, to } of boardPieceMoves(previousBoard, board)) {
+      const origin = grid.querySelector(`[data-row="${from.row}"][data-col="${from.col}"]`);
+      const destination = grid.querySelector(`[data-row="${to.row}"][data-col="${to.col}"]`);
+      const piece = destination?.querySelector(`[data-piece-id="${CSS.escape(pieceId)}"]`);
+      if (!origin || !piece) continue;
+      const start = origin.getBoundingClientRect();
+      const end = destination.getBoundingClientRect();
+      piece.dataset.sliding = "true";
+      const slide = piece.animate(
+        [
+          { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px)` },
+          { transform: "translate(0, 0)" },
+        ],
+        { duration: slideDuration(from, to), easing: SLIDE_EASING },
+      );
+      const settle = () => delete piece.dataset.sliding;
+      slide.addEventListener("finish", settle);
+      slide.addEventListener("cancel", settle);
+    }
+  }, [board, boardFlipped, gridRef]);
+}
 
 function ChessBoard({
   board,
@@ -36,6 +83,8 @@ function ChessBoard({
   describedBy,
   checkedColor = null,
 }) {
+  const gridRef = useRef(null);
+  usePieceSlides(gridRef, board, boardFlipped);
   const [focusedSquare, setFocusedSquare] = useState({ row: 0, col: 0 });
   const [hoveredPiece, setHoveredPiece] = useState(null);
   const [selectedActionSource, setSelectedActionSource] = useState(null);
@@ -290,6 +339,7 @@ function ChessBoard({
         </div>
       ) : null}
       <div
+        ref={gridRef}
         className="board-grid"
         style={{
           gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
@@ -421,7 +471,7 @@ function ChessBoard({
                 {isObjectiveSquare ? (
                   <span className="objective-marker" aria-hidden="true">C</span>
                 ) : null}
-                <span className={pieceClassName}>
+                <span key={piece?.pieceId || "empty"} className={pieceClassName} data-piece-id={piece?.pieceId}>
                   {piece ? <PieceGlyph piece={piece} /> : null}
                 </span>
                 {pieceEffects.length ? (
