@@ -259,7 +259,7 @@
 }
 
 .scanner-guide-link:focus-visible {
-  outline: 3px solid var(--accent-soft);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
   border-radius: var(--radius-sm);
 }
@@ -490,6 +490,7 @@
 }
 
 .scanner-runtime-toggle {
+  min-height: 2rem;
   display: flex;
   align-items: center;
   gap: var(--space-2);

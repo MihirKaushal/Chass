@@ -23,7 +23,7 @@
 }
 
 .ui-button:focus-visible {
-  outline: 3px solid rgba(99, 179, 237, 0.42);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -379,7 +379,7 @@
 .ui-form-field select:focus-visible,
 .ui-form-field textarea:focus-visible {
   border-color: var(--accent);
-  outline: 3px solid rgba(99, 179, 237, 0.25);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 1px;
 }
 

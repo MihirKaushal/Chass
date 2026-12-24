@@ -28,7 +28,7 @@ summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(99, 179, 237, 0.38);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -64,7 +64,7 @@ textarea:focus-visible {
   flex-shrink: 0;
   margin: auto auto 0;
   padding: 0.8rem 0 1rem;
-  color: rgba(26, 54, 93, 0.68);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -75,7 +75,7 @@ textarea:focus-visible {
 .site-footer small { font-size: inherit; }
 
 .site-footer a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration-color: var(--border-accent);
   text-underline-offset: 0.2em;
 }

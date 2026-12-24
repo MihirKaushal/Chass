@@ -4,6 +4,10 @@
   --panel: #ead8b5;
   --accent: #2b6cb0;
   --accent-soft: #63b3ed;
+  /* Keyboard focus: at least 3:1 against light surfaces; dark surfaces set white. */
+  --focus-ring: #2b6cb0;
+  /* Accent for small text (under 14px): keeps 4.5:1 on the darkest tan panel. */
+  --accent-ink: #235b98;
   --deep: #1a365d;
   --light-square: #f4ecd9;
   --dark-square: #d4b98b;
@@ -14,7 +18,8 @@
   --warning: #9a5d0b;
   --surface: rgba(255, 255, 255, 0.56);
   --surface-strong: rgba(255, 255, 255, 0.78);
-  --ink-muted: rgba(26, 54, 93, 0.72);
+  /* Secondary text: at least 4.5:1 on every tan panel, including small labels. */
+  --ink-muted: rgba(26, 54, 93, 0.8);
   --border-subtle: rgba(26, 54, 93, 0.18);
   --border-accent: rgba(43, 108, 176, 0.3);
 

@@ -123,7 +123,10 @@ def test_untouched_classic_game_enables_match_predictor(client):
     assert analysis.status_code == 200
     assert analysis.json()["enabled"] is True
     assert analysis.json()["eligible"] is True
-    assert analysis.json()["status"] == "unavailable"
+    # The test server runs without engines, which is reported as switched off
+    # rather than as a failure worth retrying.
+    assert analysis.json()["status"] == "disabled"
+    assert analysis.json()["reason"] == "Live analysis is disabled on this server."
 
 
 def test_point_labels_use_stockfish_and_larger_static_boards_use_fairy(client):

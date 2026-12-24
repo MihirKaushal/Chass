@@ -21,6 +21,7 @@
 }
 
 .rulebook-hero {
+  --focus-ring: #fff;
   display: flex;
   justify-content: space-between;
   gap: 2rem;
@@ -165,8 +166,9 @@
 }
 
 .rulebook-search:focus-within {
-  border-color: var(--accent-soft);
-  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+  border-color: rgba(255, 255, 255, 0.7);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .rulebook-search input {
@@ -314,7 +316,7 @@
 }
 
 .rulebook-entry summary small {
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-size: 0.64rem;
 }
 
@@ -333,7 +335,7 @@
   gap: 0.45rem;
   margin: 0;
   padding: 0.6rem 1rem;
-  color: rgba(26, 54, 93, 0.72);
+  color: var(--ink-muted);
   border-bottom: 1px solid rgba(43, 108, 176, 0.16);
   background: rgba(99, 179, 237, 0.08);
   font-size: 0.72rem;
@@ -370,7 +372,7 @@
 }
 
 .rulebook-entry > p {
-  color: rgba(26, 54, 93, 0.74);
+  color: var(--ink-muted);
   font-size: 0.78rem;
   line-height: 1.45;
 }
@@ -382,7 +384,7 @@
 
 .rulebook-entry > ul {
   padding-left: 1.1rem;
-  color: rgba(26, 54, 93, 0.74);
+  color: var(--ink-muted);
   font-size: 0.75rem;
   line-height: 1.45;
 }
@@ -487,7 +489,7 @@
 }
 
 .configured-parameter-list dt {
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-size: 0.62rem;
 }
 
@@ -554,7 +556,7 @@
 .rulebook-empty {
   margin: 0;
   padding: 0.85rem 1rem;
-  color: rgba(26, 54, 93, 0.68);
+  color: var(--ink-muted);
   border: 1px dashed rgba(26, 54, 93, 0.22);
   border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.32);

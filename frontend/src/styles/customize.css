@@ -76,8 +76,9 @@
 }
 
 .customize-section-search:focus-within {
-  border-color: var(--accent-soft);
-  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+  border-color: var(--accent);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .customize-section-search input {
@@ -495,7 +496,7 @@
 }
 
 .board-tool-readout > span {
-  color: rgba(26, 54, 93, 0.65);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   text-transform: uppercase;
@@ -687,7 +688,7 @@
 
 .active-action-strip > small {
   grid-column: 2;
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   line-height: 1.35;
@@ -912,7 +913,7 @@ details[open] > summary > .disclosure-arrow {
 .section-heading p,
 .rulebook-section-heading p {
   margin: 0.18rem 0 0;
-  color: rgba(26, 54, 93, 0.68);
+  color: var(--ink-muted);
   font-size: 0.82rem;
 }
 
@@ -983,7 +984,7 @@ details[open] > summary > .disclosure-arrow {
 }
 
 .mode-preset-grid small {
-  color: rgba(26, 54, 93, 0.68);
+  color: var(--ink-muted);
   line-height: 1.35;
 }
 
@@ -994,7 +995,7 @@ details[open] > summary > .disclosure-arrow {
 
 .formation-description {
   margin: 0 0 0.65rem;
-  color: rgba(26, 54, 93, 0.66);
+  color: var(--ink-muted);
   font-size: 0.72rem;
   line-height: 1.4;
 }
@@ -1026,7 +1027,7 @@ details[open] > summary > .disclosure-arrow {
 .dimension-presets > span {
   align-self: center;
   margin-left: 0.35rem;
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -1039,7 +1040,7 @@ details[open] > summary > .disclosure-arrow {
   min-width: 0;
   display: grid;
   gap: 0.3rem;
-  color: rgba(26, 54, 93, 0.78);
+  color: var(--ink-muted);
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -1075,7 +1076,7 @@ details[open] > summary > .disclosure-arrow {
 
 .piece-filter-bar button {
   padding: 0.4rem 0.68rem;
-  color: rgba(26, 54, 93, 0.74);
+  color: var(--ink-muted);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: transparent;
@@ -1144,13 +1145,15 @@ details[open] > summary > .disclosure-arrow {
 
 .piece-config-card header small,
 .movement-copy {
-  color: rgba(26, 54, 93, 0.64);
+  color: var(--ink-muted);
   font-size: 0.68rem;
 }
 
+/* 24px keeps the enable box a comfortable tap target (WCAG 2.5.8). */
 .piece-config-card header input {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   accent-color: var(--accent);
 }
 
@@ -1225,7 +1228,7 @@ details[open] > summary > .disclosure-arrow {
 }
 
 .tuning-field-grid small {
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-size: 0.64rem;
   font-weight: 500;
   line-height: 1.35;
@@ -1321,7 +1324,7 @@ details[open] > summary > .disclosure-arrow {
 
 .victory-grid small,
 .ability-option-toggle > span small {
-  color: rgba(26, 54, 93, 0.66);
+  color: var(--ink-muted);
   font-size: 0.7rem;
   line-height: 1.3;
 }
@@ -1374,7 +1377,7 @@ details[open] > summary > .disclosure-arrow {
 
 .conditional-fields small,
 .gambit-settings-grid small {
-  color: rgba(26, 54, 93, 0.62);
+  color: var(--ink-muted);
   font-weight: 400;
   line-height: 1.35;
 }
@@ -1440,11 +1443,11 @@ details[open] > summary > .disclosure-arrow {
 }
 
 .gambit-piece-limit-grid .is-required-piece > span {
-  color: rgba(26, 54, 93, 0.58);
+  color: var(--ink-muted);
 }
 
 .gambit-piece-limit-grid .is-required-piece input:disabled {
-  color: rgba(26, 54, 93, 0.56);
+  color: var(--ink-muted);
   border-color: rgba(26, 54, 93, 0.12);
   background: rgba(234, 216, 181, 0.48);
   cursor: not-allowed;
@@ -1504,7 +1507,7 @@ details[open] > summary > .disclosure-arrow {
 }
 
 .toggle-copy small {
-  color: rgba(26, 54, 93, 0.66);
+  color: var(--ink-muted);
   font-size: 0.72rem;
 }
 
@@ -1523,7 +1526,13 @@ details[open] > summary > .disclosure-arrow {
   background: rgba(184, 121, 24, 0.08);
 }
 
+/* Keyboard focus scrolls controls clear of the sticky launch bar. */
+:root:has(.studio-launch-bar) {
+  scroll-padding-bottom: 8.5rem;
+}
+
 .studio-launch-bar {
+  --focus-ring: #fff;
   position: sticky;
   z-index: 20;
   bottom: 0.7rem;

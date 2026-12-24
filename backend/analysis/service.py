@@ -697,11 +697,13 @@ class MatchAnalysisService:
 
         active_provider = self._provider_for(profile)
         if active_provider is None or not active_provider.enabled:
+            # A switched-off engine is a server setting, not a passing failure, so
+            # report it as disabled and let the client skip offering a retry.
             return MatchAnalysisView(
                 gameId=state.id,
                 enabled=True,
                 eligible=True,
-                status="unavailable",
+                status="disabled",
                 reason=(
                     getattr(active_provider, "public_error", None)
                     or "Live analysis is disabled on this server."
