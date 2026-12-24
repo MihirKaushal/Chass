@@ -25,9 +25,30 @@ test("room actions share a hierarchy and customizer navigation remains keyboard 
   });
   await search.press("Enter");
   await expect(page.locator(".customize-search-highlight")).toBeVisible();
-  await expect(page.locator(".tuning-fieldset").first()).toHaveCSS("border-left-width", "0px");
+  // Disabled piece cards hide their settings until the piece is turned on.
+  const catapult = page.locator("#customize-piece-catapult");
+  await expect(catapult.locator(".piece-config-hint")).toBeVisible();
+  await expect(catapult.locator(".tuning-fieldset")).toHaveCount(0);
+  await catapult.getByRole("checkbox", { name: "Enable Catapult" }).check();
+  await expect(catapult.locator(".tuning-fieldset")).toHaveCSS("border-left-width", "0px");
+  await expect(catapult.locator(".piece-config-hint")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Play against a bot", exact: true })).toHaveClass(/ui-button--secondary/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
+test("reset section appears only for a changed section and returns focus to its heading", async ({ page }) => {
+  await page.goto("/customize");
+  const section = page.locator("#studio-board-size");
+  if (!(await section.evaluate((element) => element.open))) await section.locator("> summary").click();
+  const reset = section.getByRole("button", { name: "Reset section" });
+  await expect(section.getByRole("button", { name: "10x10" })).toBeVisible();
+  await expect(reset).toHaveCount(0);
+  await section.getByRole("button", { name: "10x10" }).click();
+  await expect(reset).toBeVisible();
+  await reset.click();
+  await expect(reset).toHaveCount(0);
+  await expect(section.getByRole("button", { name: "8x8" })).toHaveClass(/active/);
+  await expect(section.locator("> summary")).toBeFocused();
 });
 
 test.describe("with motion allowed", () => {
