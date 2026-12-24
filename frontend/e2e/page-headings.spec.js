@@ -46,6 +46,24 @@ test("a shared link to the scanner section opens it on arrival", async ({ page }
   await expect(page.locator(".scanner-performance")).not.toHaveAttribute("open");
 });
 
+test("rulebook section links pin once the hero scrolls away and track the section in view", async ({ page }) => {
+  await page.goto("/rulebook");
+  const bar = page.getByRole("navigation", { name: "Jump to section" });
+  await expect(page.locator(".rulebook-section-bar")).toHaveAttribute("data-pinned", "false");
+  await expect(bar).toBeHidden();
+  await page.locator("#rulebook-abilities").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 200));
+  await expect(bar).toBeVisible();
+  await expect(bar.locator("[aria-current]")).not.toHaveText("Pieces");
+  await bar.getByRole("link", { name: "Chess Bots" }).click();
+  await expect(bar.locator("[aria-current]")).toHaveText("Chess Bots");
+  const headingTop = await page.locator("#rulebook-bots h2").evaluate((heading) => heading.getBoundingClientRect().top);
+  const barBottom = await bar.evaluate((element) => element.getBoundingClientRect().bottom);
+  expect(headingTop).toBeGreaterThan(barBottom);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(bar).toBeHidden();
+});
+
 test("page headings share a clear hierarchy without redundant labels", async ({ page }, testInfo) => {
   let titleSize;
   for (const [path, title] of [["/", "Chass!"], ["/customize", "Game Customizer"], ["/scanner", "AI Board Scanner"], ["/rulebook", "The Chass Rulebook"]]) {

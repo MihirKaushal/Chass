@@ -242,13 +242,89 @@
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-pill);
   text-decoration: none;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
+}
+
+/* Compact section links that pin to the top once the hero links scroll away. */
+.rulebook-section-bar {
+  position: fixed;
+  top: 0.6rem;
+  left: 50%;
+  z-index: var(--z-sticky);
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  overflow-x: auto;
+  border: 1px solid rgba(26, 54, 93, 0.16);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 250, 240, 0.94);
+  box-shadow: var(--shadow-sm);
+  scrollbar-width: none;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translate(-50%, -0.6rem);
+  visibility: hidden;
+}
+
+.rulebook-section-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.rulebook-section-bar[data-pinned="true"] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rulebook-section-bar {
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 0s linear 180ms;
+  }
+
+  .rulebook-section-bar[data-pinned="true"] {
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 0s;
+  }
+
+  .rulebook-section-bar a {
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+}
+
+.rulebook-section-bar a {
+  flex: 0 0 auto;
+  min-height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.75rem;
+  color: var(--deep);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rulebook-section-bar a:hover {
+  background: rgba(99, 179, 237, 0.16);
+}
+
+.rulebook-section-bar a[aria-current] {
+  color: white;
+  background: var(--deep);
 }
 
 .rulebook-section {
+  scroll-margin-top: 4rem;
   padding: clamp(1.1rem, 3vw, 2rem);
   border-top: 1px solid rgba(26, 54, 93, 0.14);
-  scroll-margin-top: 1rem;
 }
 
 .rulebook-disclosure > summary.rulebook-section-heading {

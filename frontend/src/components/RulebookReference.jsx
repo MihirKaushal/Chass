@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import PageHeading from "./PageHeading";
 import { matchesRulebookSearch } from "../rulebookSearch";
@@ -58,6 +58,92 @@ function ConfiguredParameterList({ parameters, markDefaults = false }) {
       ))}
     </dl>
   );
+}
+
+const SECTION_LINKS = [
+  ["rulebook-pieces", "Pieces"],
+  ["rulebook-victory", "Win Conditions"],
+  ["rulebook-abilities", "Abilities"],
+  ["rulebook-custom-rules", "Custom Rules"],
+  ["rulebook-gambit", "Gambit"],
+  ["rulebook-match-analysis", "Match Analysis"],
+  ["rulebook-bots", "Chess Bots"],
+  ["rulebook-scanner", "Board Scanner"],
+];
+
+// A section counts as current once its top passes this line below the pinned bar.
+const SCROLL_SPY_OFFSET = 140;
+
+function currentSectionId() {
+  let current = SECTION_LINKS[0][0];
+  for (const [id] of SECTION_LINKS) {
+    const element = document.getElementById(id);
+    if (element && element.getBoundingClientRect().top <= SCROLL_SPY_OFFSET) current = id;
+  }
+  return current;
+}
+
+// Pins a compact copy of the section links once the hero links scroll away, and marks the section in view.
+function useRulebookSectionBar(heroNavRef, barRef) {
+  const [pinned, setPinned] = useState(false);
+  const [activeId, setActiveId] = useState(SECTION_LINKS[0][0]);
+  // Sections near the end cannot scroll to the top, so a clicked link stays current until the reader scrolls.
+  const chosenIdRef = useRef(null);
+
+  useEffect(() => {
+    const heroNav = heroNavRef.current;
+    if (!heroNav || typeof IntersectionObserver === "undefined") return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      setPinned(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    observer.observe(heroNav);
+    return () => observer.disconnect();
+  }, [heroNavRef]);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setActiveId(chosenIdRef.current || currentSectionId());
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    const releaseChoice = () => {
+      chosenIdRef.current = null;
+      schedule();
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("wheel", releaseChoice, { passive: true });
+    window.addEventListener("touchmove", releaseChoice, { passive: true });
+    window.addEventListener("keydown", releaseChoice);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("wheel", releaseChoice);
+      window.removeEventListener("touchmove", releaseChoice);
+      window.removeEventListener("keydown", releaseChoice);
+    };
+  }, []);
+
+  // Keep the current link visible when the bar scrolls sideways on narrow screens.
+  useEffect(() => {
+    const bar = barRef.current;
+    const link = bar?.querySelector(`[data-section="${activeId}"]`);
+    if (!bar || !link || bar.scrollWidth <= bar.clientWidth) return;
+    const target = link.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, target) });
+  }, [activeId, pinned, barRef]);
+
+  const chooseSection = (id) => {
+    chosenIdRef.current = id;
+    setActiveId(id);
+  };
+
+  return { pinned, activeId, chooseSection };
 }
 
 function linkedToSection(id) {
@@ -205,21 +291,17 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
     + Number(showGambit)
     + Number(showCountdowns);
   const revealKey = query || (enabledOnly ? "enabled" : "");
+  const heroNavRef = useRef(null);
+  const sectionBarRef = useRef(null);
+  const { pinned, activeId, chooseSection } = useRulebookSectionBar(heroNavRef, sectionBarRef);
 
   return (
     <section className="rulebook rulebook-reference" id="rulebook">
       <header className="rulebook-hero rulebook-reference-hero">
         <div className="rulebook-reference-heading">
           <PageHeading className="rulebook-hero-copy" title="The Chass Rulebook" description="Learn how the pieces, rules, engines, and scanner work." />
-          <nav aria-label="Rulebook sections">
-            <a href="#rulebook-pieces">Pieces</a>
-            <a href="#rulebook-victory">Win Conditions</a>
-            <a href="#rulebook-abilities">Abilities</a>
-            <a href="#rulebook-custom-rules">Custom Rules</a>
-            <a href="#rulebook-gambit">Gambit</a>
-            <a href="#rulebook-match-analysis">Match Analysis</a>
-            <a href="#rulebook-bots">Chess Bots</a>
-            <a href="#rulebook-scanner">Board Scanner</a>
+          <nav aria-label="Rulebook sections" ref={heroNavRef}>
+            {SECTION_LINKS.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => chooseSection(id)}>{label}</a>)}
           </nav>
         </div>
         <div className="rulebook-search-column">
@@ -246,6 +328,27 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
           </div>
         </div>
       </header>
+
+      <nav
+        ref={sectionBarRef}
+        className="rulebook-section-bar"
+        aria-label="Jump to section"
+        data-pinned={pinned ? "true" : "false"}
+        aria-hidden={pinned ? undefined : "true"}
+        {...(pinned ? {} : { inert: "" })}
+      >
+        {SECTION_LINKS.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            data-section={id}
+            onClick={() => chooseSection(id)}
+            aria-current={activeId === id ? "location" : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
 
       {markDefaults ? (
         <p className="rulebook-default-note">
