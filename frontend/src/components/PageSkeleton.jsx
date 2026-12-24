@@ -18,7 +18,15 @@ function SkeletonPanel({ rows = 3, className = "" }) {
   );
 }
 
-function SkeletonNavigation() {
+// Inner pages show the small section-link pill; the play page shows its full toolbar.
+function SkeletonNavigation({ variant }) {
+  if (variant !== "play") {
+    return (
+      <div className="skeleton-site-nav" aria-hidden="true">
+        {Array.from({ length: 4 }).map((_, index) => <span key={index} className="skeleton-block" />)}
+      </div>
+    );
+  }
   return (
     <div className="skeleton-navigation" aria-hidden="true">
       <div className="skeleton-brand"><SkeletonLine size="short" /><SkeletonLine size="medium" /></div>
@@ -114,7 +122,7 @@ function PageSkeleton({ variant = "play", embedded = false }) {
       aria-live="polite"
     >
       <span className="visually-hidden">Loading Chass</span>
-      {!embedded ? <SkeletonNavigation /> : null}
+      {!embedded ? <SkeletonNavigation variant={variant} /> : null}
       <SlowLoadNotice />
       {variant === "customize"
         ? <CustomizeSkeleton />

@@ -42,6 +42,26 @@
 }
 
 .skeleton-brand,
+.skeleton-site-nav {
+  width: fit-content;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 var(--page-nav-gap);
+  padding: 0.3rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: 0 8px 18px rgba(26, 54, 93, 0.1);
+}
+
+.skeleton-site-nav .skeleton-block {
+  width: 84px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+}
+
 .skeleton-nav-status {
   display: grid;
   gap: 0.55rem;
@@ -169,9 +189,12 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding: clamp(1.2rem, 3vw, 2rem);
-  color: white;
+  border: 2px solid var(--border-subtle);
   border-radius: 20px;
-  background: var(--deep);
+  /* Matches the tan page headers it stands in for. */
+  background:
+    linear-gradient(125deg, var(--surface), transparent),
+    var(--panel);
 }
 
 .skeleton-customize-hero > div {
@@ -180,9 +203,6 @@
   gap: 0.8rem;
 }
 
-.skeleton-customize-hero .skeleton-block {
-  background-color: rgba(255, 255, 255, 0.16);
-}
 
 .skeleton-hero-button {
   flex: 0 1 480px !important;
@@ -260,8 +280,11 @@
   align-content: center;
   gap: 1.4rem;
   padding: clamp(1.2rem, 3vw, 2rem);
+  border: 2px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  background: var(--deep);
+  background:
+    linear-gradient(125deg, var(--surface), transparent),
+    var(--panel);
 }
 
 .skeleton-rulebook-hero > div {
@@ -269,9 +292,6 @@
   gap: 0.8rem;
 }
 
-.skeleton-rulebook-hero .skeleton-block {
-  background-color: rgba(255, 255, 255, 0.16);
-}
 
 .skeleton-rulebook-search {
   width: min(620px, 100%);
