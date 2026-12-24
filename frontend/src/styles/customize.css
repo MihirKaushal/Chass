@@ -573,13 +573,18 @@
 .board-editor-toolbar button {
   min-width: 0;
   padding: 0.5rem 0.58rem;
-  border: 1px solid rgba(43, 108, 176, 0.2);
+  border: 1px solid rgba(43, 108, 176, 0.42);
   border-radius: 9px;
   color: var(--deep);
-  background: rgba(43, 108, 176, 0.1);
+  background: rgba(255, 255, 255, 0.66);
   cursor: pointer;
   font-size: var(--text-xs);
   font-weight: 500;
+}
+
+.board-editor-toolbar button:hover:not(:disabled, :first-child, .clear-board-button) {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .board-editor-toolbar button:first-child {

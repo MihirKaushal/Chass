@@ -497,10 +497,18 @@ button[aria-busy="true"]:disabled {
   cursor: wait;
 }
 
+/* Secondary actions: a light fill and a clear blue outline, so they read as available on tan panels. */
 button.secondary,
 a.ui-button.secondary {
   color: var(--deep);
-  background: rgba(43, 108, 176, 0.15);
+  border: 1px solid rgba(43, 108, 176, 0.42);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+button.secondary:hover:not(:disabled),
+a.ui-button.secondary:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .global-error,
