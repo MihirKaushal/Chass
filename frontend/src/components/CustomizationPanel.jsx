@@ -1782,7 +1782,12 @@ function CustomizationPanel({ onCreate, initialPreset = "", onModificationChange
 
           <CollapsibleStudioSection sectionId="studio-board-size" title="Board Size" description="Choose a preset or set dimensions from 4 to 16." {...studioSectionProps("studio-board-size")}>
             <div className="dimension-presets" data-setting-key="board-dimensions" id="customize-board-dimensions">
-              {[8, 10, 16].map((size) => <button type="button" key={size} className={draft.boardRows === size && draft.boardCols === size ? "active" : "secondary"} onClick={() => changeDimensions(size, size)}>{size}x{size}</button>)}
+              <div className="segmented-control" role="group" aria-label="Board size presets">
+                {[8, 10, 16].map((size) => {
+                  const active = draft.boardRows === size && draft.boardCols === size;
+                  return <button type="button" key={size} className={active ? "active" : ""} aria-pressed={active} onClick={() => changeDimensions(size, size)}>{size}x{size}</button>;
+                })}
+              </div>
               <span>Custom</span>
               <label>Rows<input type="number" min={numericBounds.boardMin} max={numericBounds.boardMax} step="1" value={draft.boardRows} onChange={(event) => changeDimensions(event.target.value, draft.boardCols)} /></label>
               <label>Columns<input type="number" min={numericBounds.boardMin} max={numericBounds.boardMax} step="1" value={draft.boardCols} onChange={(event) => changeDimensions(draft.boardRows, event.target.value)} /></label>

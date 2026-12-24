@@ -1063,7 +1063,6 @@ details[open] > summary > .disclosure-arrow {
   gap: 0.55rem;
 }
 
-.dimension-presets button,
 .piece-color-tools button,
 .launch-actions button,
 .promotion-options button {
@@ -1138,12 +1137,43 @@ details[open] > summary > .disclosure-arrow {
 }
 
 .piece-filter-bar button:hover,
-.piece-filter-bar button:focus-visible,
-.piece-filter-bar button.active {
+.segmented-control button:hover {
+  color: var(--deep);
+  background: rgba(99, 179, 237, 0.16);
+  transform: none;
+}
+
+.piece-filter-bar button.active,
+.segmented-control button.active {
   color: white;
   border-color: var(--accent);
   background: var(--accent);
   transform: none;
+}
+
+/* A single choice among a few options, styled like the piece filter. */
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(26, 54, 93, 0.14);
+  border-radius: var(--radius-control);
+  background: rgba(234, 216, 181, 0.24);
+}
+
+.segmented-control button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  color: var(--ink-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
 }
 
 .piece-catalog-grid {
