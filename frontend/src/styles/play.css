@@ -1934,9 +1934,9 @@
 }
 
 .draft-pool-piece:hover:not(:disabled) {
-  color: white;
-  background: var(--primary);
-  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(99, 179, 237, 0.16);
+  transform: none;
 }
 
 .draft-pool-piece:disabled {

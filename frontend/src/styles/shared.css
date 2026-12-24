@@ -236,15 +236,13 @@
   transition:
     border-color var(--motion-fast),
     background var(--motion-fast),
-    transform var(--motion-fast),
     box-shadow var(--motion-fast);
 }
 
 .bot-profile-option:hover,
 .bot-profile-option:focus-within {
   border-color: var(--accent);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
+  background: rgba(99, 179, 237, 0.12);
 }
 
 .bot-profile-option.is-selected {
@@ -488,5 +486,65 @@
   .ui-button-progress > i,
   .ui-status-spinner {
     animation: none;
+  }
+}
+
+/* Entrances for overlays and collapsible sections. Everything here is inside
+   a no-preference query, so reduced motion keeps instant changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-dialog-backdrop,
+  .play-panel-backdrop {
+    animation: overlay-fade-in 160ms ease-out;
+  }
+
+  .ui-dialog {
+    animation: dialog-panel-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .board-marker-guide-panel {
+    animation: popover-in 160ms ease-out;
+  }
+
+  /* <details> grows and shrinks to its content where ::details-content is
+     supported; other browsers keep opening instantly. */
+  details {
+    interpolate-size: allow-keywords;
+  }
+
+  @supports selector(::details-content) {
+    details::details-content {
+      /* Keep child margins inside so the final size matches the animated one. */
+      display: flow-root;
+      block-size: 0;
+      overflow: clip;
+      overflow-clip-margin: 8px;
+      transition:
+        block-size 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        content-visibility 220ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }

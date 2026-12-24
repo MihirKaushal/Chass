@@ -265,6 +265,12 @@
   border: 1px solid var(--border-subtle);
   border-radius: 11px;
   background: rgba(255, 255, 255, 0.54);
+  transition: border-color var(--motion-fast), background-color var(--motion-fast);
+}
+
+.rulebook-entry:has(> summary:hover) {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.74);
 }
 
 .validation-invalid {
