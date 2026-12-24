@@ -40,7 +40,6 @@ function TopNav({
   onCopyFen,
   onHome,
   onCustomize,
-  currentPlayer,
   gameStatus,
   winner,
   onFlipBoard,
@@ -174,10 +173,13 @@ function TopNav({
             </span>
           </span>
         ) : null}
-        <span className="turn-banner">
-          <i aria-hidden="true" />
-          {phase === "play" && !winner ? `${title(currentPlayer)} to move` : statusLabel}
-        </span>
+        {/* During play the strip above the board names the side to move, so the header only carries other states. */}
+        {phase === "play" && !winner ? null : (
+          <span className="turn-banner">
+            <i aria-hidden="true" />
+            {statusLabel}
+          </span>
+        )}
         {phase === "play" && !winner && gameStatus !== "active" ? (
           <StatusBadge tone="info" className="status-chip">
             {title(gameStatus)}

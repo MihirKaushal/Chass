@@ -26,7 +26,7 @@ test("local game moves and navigation confirmation", async ({ page }, testInfo) 
   await square(page, 6, 4).click();
   await square(page, 4, 4).click();
   await expect(square(page, 4, 4)).toHaveAttribute("aria-label", /white Pawn/);
-  await expect(page.locator(".turn-banner")).toContainText("Black");
+  await expect(page.locator(".active-action-strip")).toContainText("Black");
   // The suite emulates prefers-reduced-motion, so decorative motion must be off.
   const boardAnimation = await page.locator(".board-wrap").evaluate(
     (element) => parseFloat(getComputedStyle(element).animationDuration)
@@ -50,7 +50,9 @@ test("a checked King is marked and the tab names the side to move", async ({ pag
   for (const [from, to, next] of [[[6, 4], [4, 4], "Black"], [[1, 5], [3, 5], "White"], [[7, 3], [3, 7], "Black"]]) {
     await square(page, ...from).click();
     await square(page, ...to).click();
-    await expect(page.locator(".turn-banner")).toContainText(`${next} to move`);
+    await expect(page.locator(".active-action-strip")).toContainText(`${next} to move`);
+    // The strip updates optimistically, so also wait for the server to confirm before the next move.
+    await expect(page.locator(".global-loading")).not.toHaveClass(/is-visible/);
   }
   const blackKing = square(page, 0, 4);
   await expect(blackKing).toHaveClass(/in-check/);
@@ -89,7 +91,7 @@ test("home offers a way back into unfinished games", async ({ page }, testInfo) 
   await page.getByRole("button", { name: "Start local game", exact: true }).click();
   await square(page, 6, 4).click();
   await square(page, 4, 4).click();
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
   await page.getByRole("link", { name: "Home", exact: true }).click();
   await page.getByRole("button", { name: "Leave and go home" }).click();
 
@@ -339,7 +341,7 @@ test("a move can be played from the keyboard with one tab stop on the board", as
   await expect(square(page, 4, 4)).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(square(page, 4, 4)).toHaveAttribute("aria-label", /white Pawn/);
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
 });
 
 test("same-device players can decline and then agree a draw", async ({ page }) => {
@@ -368,10 +370,10 @@ test("same-device players can take back a move", async ({ page }) => {
 
   await square(page, 6, 4).click();
   await square(page, 4, 4).click();
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
   await page.getByRole("button", { name: "Game settings" }).click();
   await page.getByRole("menuitem", { name: "Take back move" }).click();
-  await expect(page.locator(".turn-banner")).toContainText("White to move");
+  await expect(page.locator(".active-action-strip")).toContainText("White to move");
   await expect(square(page, 6, 4)).toHaveAttribute("aria-label", /white Pawn/);
   await expect(square(page, 4, 4)).not.toHaveAttribute("aria-label", /Pawn/);
   // Auto flip turns the board back toward White after the takeback.
@@ -385,7 +387,7 @@ test("standard local positions can be copied as FEN or opened on Lichess", async
   await page.getByRole("button", { name: "Start local game", exact: true }).click();
   await square(page, 6, 4).click();
   await square(page, 4, 4).click();
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
   await page.getByRole("button", { name: "Game settings" }).click();
   const lichess = page.getByRole("menuitem", { name: "Analyze on Lichess" });
   await expect(lichess).toHaveAttribute(
@@ -407,7 +409,7 @@ test("resuming restores Black's auto-flipped view and remembered settings", asyn
   await page.getByRole("button", { name: "Start local game", exact: true }).click();
   await square(page, 6, 4).click();
   await square(page, 4, 4).click();
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
   const firstSquare = page.locator(".board-grid [data-row]").first();
   await expect(firstSquare).toHaveAttribute("data-row", "7");
   await page.reload();

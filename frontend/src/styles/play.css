@@ -176,7 +176,7 @@
   background: rgba(234, 216, 181, 0.55);
   border: 2px solid rgba(26, 54, 93, 0.2);
   border-radius: 18px;
-  padding: 1.5rem 1.55rem 1.1rem;
+  padding: 1.1rem 1.55rem 1rem;
   box-shadow: var(--shadow);
 }
 
@@ -2680,6 +2680,19 @@
   50% {
     transform: scale(1.04);
     opacity: 1;
+  }
+}
+
+/* Size the board from the window height so the whole board, coordinates included, fits on laptop screens. */
+@media (min-width: 701px) {
+  .board-section {
+    --board-long-edge: clamp(360px, calc(100dvh - 16.25rem), 680px);
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  .board-section {
+    --board-long-edge: clamp(360px, calc(100dvh - 18.75rem), 680px);
   }
 }
 

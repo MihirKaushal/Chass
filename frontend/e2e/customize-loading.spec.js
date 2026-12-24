@@ -114,7 +114,7 @@ test("a timed game with an increment adds time to the mover's clock", async ({ p
 
   await page.locator('.board-grid [data-row="6"][data-col="4"]').click();
   await page.locator('.board-grid [data-row="4"][data-col="4"]').click();
-  await expect(page.locator(".turn-banner")).toContainText("Black to move");
+  await expect(page.locator(".active-action-strip")).toContainText("Black to move");
   // White spent a moment and gained five seconds, so the clock reads above one minute.
   await expect(page.locator(".clock-readout span").first()).toContainText(/1:0[2-5]/);
 });

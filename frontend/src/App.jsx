@@ -1121,7 +1121,6 @@ function GameWorkspace({ gameId, initialGame = null, onBootstrapConsumed }) {
         canTakeBack={Boolean(game.takebackAvailable) && !actionLoading}
         onHome={() => handleGameNavigation("/")}
         onCustomize={() => handleGameNavigation("/customize")}
-        currentPlayer={game.currentPlayer}
         gameStatus={game.gameStatus}
         winner={game.winner}
         onFlipBoard={flipBoard}

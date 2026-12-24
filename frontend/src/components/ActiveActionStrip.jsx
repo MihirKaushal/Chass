@@ -25,7 +25,7 @@ function ActiveActionStrip(props) {
         <strong>{guidance.title}</strong>
         <p>{guidance.description}</p>
       </div>
-      <small>{guidance.instruction}</small>
+      {guidance.instruction ? <small>{guidance.instruction}</small> : null}
     </section>
   );
 }

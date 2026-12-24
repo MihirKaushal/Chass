@@ -503,13 +503,33 @@ a.ui-button.secondary {
   margin: 0.5rem 0;
 }
 
+/* Takes no height, and the pill floats in the gap under the header, so move confirmations never push the board down. */
+.global-loading.ui-stable-status {
+  position: relative;
+  z-index: var(--z-sticky);
+  height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: visible;
+}
+
+.global-loading > span {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
 .global-loading {
   font-family: var(--font-mono);
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   line-height: 1.35;
   color: var(--accent);
-  min-height: 1.22rem;
-  margin: 0.25rem 0 0.75rem;
+  margin: calc(var(--page-nav-gap) * -0.5) 0 calc(var(--page-nav-gap) * 0.5);
   opacity: 0;
   visibility: hidden;
   transition: opacity 140ms ease;
