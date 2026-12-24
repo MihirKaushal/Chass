@@ -133,6 +133,15 @@ function GameStateSummary({ gameStatus, winner, score, abilities, clock, centerD
 }
 
 function CapturedPieces({ capturedPieces }) {
+  const hasCaptures = ["white", "black"].some((color) => capturedPieces?.[color]?.length);
+  if (!hasCaptures) {
+    return (
+      <section className="panel-section">
+        <h3>Captured Pieces</h3>
+        <p className="panel-empty">No captures yet.</p>
+      </section>
+    );
+  }
   return (
     <section className="panel-section">
       <h3>Captured Pieces</h3>
@@ -145,7 +154,7 @@ function CapturedPieces({ capturedPieces }) {
               <p className="captured-glyphs">
                 {pieces.length ? pieces.map((piece) => (
                   <PieceGlyph key={piece.pieceId} piece={piece} />
-                )) : <span>None</span>}
+                )) : <span className="panel-empty">None</span>}
               </p>
             </div>
           );
@@ -574,11 +583,12 @@ export function GameInfoPanel({
             className="history-load-button"
             onClick={onLoadEarlierHistory}
             loading={historyLoading}
-            loadingLabel="Loading Earlier Moves..."
+            loadingLabel="Loading earlier moves..."
           >
-            Load Earlier Moves
+            Load earlier moves
           </Button>
         ) : null}
+        {!game.history?.length && !game.lastMoveExplanation ? <p className="panel-empty">Moves will appear here once play begins.</p> : null}
         <ol>{[...(game.history || [])].reverse().map((move) => <li key={move.moveNumber}><span className="history-move-heading"><strong>{move.moveNumber}. {move.actionType === "move" ? title(move.piece) : title(move.actionType)} ({title(move.player)})</strong><em>{moveSquares(move)}</em></span><small>{move.explanation}</small></li>)}</ol>
       </section>
     </aside>

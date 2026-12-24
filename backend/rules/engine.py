@@ -401,7 +401,12 @@ class RuleEngine:
         if context.messages:
             explanation = " ".join(context.messages)
         elif context.captures:
-            explanation = f"{moving_piece.name} captured {len(context.captures)} piece(s)."
+            count = len(context.captures)
+            explanation = (
+                f"{moving_piece.name} captured a piece."
+                if count == 1
+                else f"{moving_piece.name} captured {count} pieces."
+            )
         else:
             explanation = f"{moving_piece.name} moved."
 
