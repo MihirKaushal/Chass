@@ -5,12 +5,19 @@
   padding: clamp(1rem, 4vw, 3rem);
 }
 
-.home-page .landing-shell { padding: var(--space-4); }
+/* Home shares the inner pages' frame: section links top-left, then the page panel. */
+.home-page .landing-shell {
+  width: var(--page-content-width);
+  min-height: 0;
+  display: block;
+  margin: 0 auto;
+  padding: var(--page-top-space) 0 var(--space-6);
+}
+
 .home-page .landing-hero {
-  width: min(1200px, 100%);
+  width: 100%;
   padding: clamp(1.2rem, 2vw, 2rem);
 }
-.home-page .landing-mode-nav { margin-bottom: var(--space-4); }
 .home-page .mode-choice-grid { margin-top: var(--space-4); }
 .home-page .mode-choice-card { min-height: 0; padding: var(--space-4); }
 .home-page .mode-choice-actions { padding-top: var(--space-3); }
@@ -20,7 +27,6 @@
 /* Keep the default home screen and footer visible on laptop-height viewports. */
 @media (min-width: 900px) and (max-height: 850px) {
   .home-page .landing-hero { padding: var(--space-5); }
-  .home-page .landing-mode-nav { margin-bottom: var(--space-3); }
   .home-page .scanner-feature-illustration { width: 96px; }
 }
 

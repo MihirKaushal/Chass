@@ -5,12 +5,6 @@
   padding: var(--page-top-space) 0 var(--space-6);
 }
 
-.rulebook-page-shell > .landing-mode-nav {
-  margin: 0 0 var(--page-nav-gap);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 18px rgba(26, 54, 93, 0.1);
-}
-
 .rulebook {
   margin-top: 3rem;
   border: 2px solid rgba(26, 54, 93, 0.22);
@@ -243,6 +237,65 @@
   border-radius: var(--radius-pill);
   text-decoration: none;
   font-size: var(--text-xs);
+}
+
+/* The Rulebook page header matches the tan Customize and Scanner headers.
+   The blue Rulebook launcher card on other pages keeps the shared .rulebook-hero look. */
+.rulebook-hero.rulebook-reference-hero {
+  --focus-ring: inherit;
+  color: var(--deep);
+  border-bottom: 1px solid var(--border-subtle);
+  background:
+    linear-gradient(125deg, var(--surface), transparent),
+    var(--panel);
+}
+
+.rulebook-hero.rulebook-reference-hero .page-heading {
+  --heading-description-color: var(--ink-muted);
+}
+
+.rulebook-reference-hero p {
+  color: var(--ink-muted);
+}
+
+.rulebook-reference-hero nav a {
+  color: var(--deep);
+  border-color: var(--border-accent);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.rulebook-reference-hero nav a:hover {
+  background: rgba(99, 179, 237, 0.16);
+}
+
+.rulebook-reference-hero .rulebook-search,
+.rulebook-reference-hero .rulebook-enabled-filter {
+  color: var(--deep);
+  border-color: var(--border-accent);
+  background: var(--surface);
+}
+
+.rulebook-reference-hero .rulebook-search:focus-within {
+  border-color: var(--accent);
+}
+
+.rulebook-reference-hero .rulebook-search input {
+  color: var(--deep);
+}
+
+.rulebook-reference-hero .rulebook-search input::placeholder,
+.rulebook-reference-hero .rulebook-search-tools > small {
+  color: var(--ink-muted);
+}
+
+.rulebook-reference-hero .rulebook-search button {
+  color: var(--deep);
+  border-left-color: var(--border-accent);
+  background: var(--surface);
+}
+
+.rulebook-reference-hero .rulebook-enabled-filter input {
+  accent-color: var(--accent);
 }
 
 /* Compact section links that pin to the top once the hero links scroll away. */

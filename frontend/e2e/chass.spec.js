@@ -475,8 +475,10 @@ test("saved-game arrows reach all eight games without hiding their details", asy
   await expect(visibleCards).toHaveCount(desktop ? 3 : 1);
   const initialCard = await visibleCards.first().boundingBox();
   if (desktop) {
+    // Home fills the same content width as the other pages.
     const panel = await page.locator(".home-page .landing-hero").boundingBox();
-    expect(panel.width).toBe(1200);
+    const shell = await page.locator(".home-page .landing-shell").boundingBox();
+    expect(panel.width).toBe(shell.width);
   }
   for (let step = 0; step < (desktop ? 2 : 7); step++) {
     await next.click();

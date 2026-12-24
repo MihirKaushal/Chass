@@ -103,6 +103,13 @@
   view-transition-name: site-nav;
 }
 
+/* Every page places the section links the same way, so they stay put between pages. */
+:is(.home-page .landing-shell, .customize-page-shell, .rulebook-page-shell, .scanner-shell) > .landing-mode-nav {
+  margin: 0 0 var(--page-nav-gap);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 8px 18px rgba(26, 54, 93, 0.1);
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;

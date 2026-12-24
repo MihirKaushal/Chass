@@ -189,11 +189,6 @@
   background: var(--bg);
 }
 
-.scanner-shell > .landing-mode-nav {
-  margin: 0 0 var(--page-nav-gap);
-  box-shadow: var(--shadow-sm);
-}
-
 .scanner-hero {
   padding: var(--page-header-padding);
   border: 2px solid var(--border-subtle);

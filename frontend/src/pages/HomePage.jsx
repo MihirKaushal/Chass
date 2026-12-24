@@ -88,8 +88,8 @@ function HomePage({ onCreate, onCustomize, onJoinCode }) {
   return (
     <div className="page-frame home-page">
       <main className="landing-shell">
+        <LandingNav active="home" onHome={() => {}} onCustomize={onCustomize} />
         <section className="landing-hero">
-          <LandingNav active="home" onHome={() => {}} onCustomize={onCustomize} />
           <div className="landing-brand-mark" aria-hidden="true">
             <img src="/chass-mark.svg" alt="" />
           </div>
