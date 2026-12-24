@@ -33,10 +33,10 @@
 
 .studio-hero {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  padding: 0 0 var(--space-6);
+  padding: 0 0 var(--space-5);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -47,15 +47,28 @@
 
 
 
+/* A compact toolbar beside the title: search on top, jump and display controls on one row. */
 .customize-section-navigator {
-  width: min(300px, 32vw);
-  flex: 0 1 300px;
-  padding: var(--space-3);
+  width: min(460px, 42vw);
+  flex: 0 1 460px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.45rem;
   color: var(--deep);
-  border: 1px solid rgba(99, 179, 237, 0.3);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+}
+
+.customize-section-navigator > .customize-section-search {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .customize-section-navigator {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customize-disclosure-actions button {
+    flex: 1;
+  }
 }
 
 .customize-jump-options > p {
@@ -119,7 +132,7 @@
 
 .customize-jump-menu {
   position: relative;
-  margin-top: 0.58rem;
+  min-width: 0;
 }
 
 .customize-jump-trigger {
@@ -274,15 +287,15 @@
 }
 
 .customize-disclosure-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: 0.35rem;
-  margin-top: 0.55rem;
 }
 
 .customize-disclosure-actions button {
   min-width: 0;
-  padding: 0.42rem 0.48rem;
+  min-height: 2.35rem;
+  padding: 0.42rem 0.7rem;
+  white-space: nowrap;
   color: var(--ink-muted);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-sm);
