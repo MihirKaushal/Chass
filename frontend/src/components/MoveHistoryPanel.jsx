@@ -303,7 +303,7 @@ function EffectDisclosure({ title: heading, itemKeys, children, emptyDescription
     >
       <summary>
         <span>{heading}</span>
-        <small>{hasItems ? `${itemKeys.length} Enabled` : "None Enabled"}</small>
+        <small>{hasItems ? `${itemKeys.length} enabled` : "None enabled"}</small>
       </summary>
       {hasItems ? children : (
         <EmptyState className="effect-empty-state">{emptyDescription}</EmptyState>

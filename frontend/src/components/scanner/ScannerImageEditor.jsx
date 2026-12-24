@@ -263,7 +263,7 @@ function ScannerImageEditor({ sourceFile, initialEdits, onApply, onClose }) {
     <Dialog
       open
       className="scanner-image-editor"
-      title="Crop & Rotate"
+      title="Crop & rotate"
       description="Put White at the bottom. Drag the four corners to the playing grid, keeping every square visible."
       onClose={close}
       closeLabel="Close photo editor"

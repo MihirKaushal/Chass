@@ -617,7 +617,7 @@ function ConfigurationBoard({
           <button type="button" onClick={() => onMirror("black")}>Mirror black to white</button>
           <button type="button" disabled={!draft.placements.some((piece) => piece.color === "white")} onClick={() => onClearColor("white")}>Clear white</button>
           <button type="button" disabled={!draft.placements.some((piece) => piece.color === "black")} onClick={() => onClearColor("black")}>Clear black</button>
-          <button type="button" className="clear-board-button" disabled={!draft.placements.length} onClick={onClearBoard}>Clear All</button>
+          <button type="button" className="clear-board-button" disabled={!draft.placements.length} onClick={onClearBoard}>Clear all</button>
         </div>
       ) : null}
     </div>

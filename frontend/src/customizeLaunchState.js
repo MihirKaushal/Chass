@@ -26,7 +26,7 @@ export function customizeLaunchState(validation, currentRequestKey) {
 
   if (validation?.valid) {
     return {
-      heading: "Ready to Play",
+      heading: "Ready to play",
       detail: "Configuration valid",
       errors: [],
       warning: validation?.warnings?.[0] || "",

@@ -20,7 +20,7 @@ test("launch status reports a validated configuration as ready", () => {
       "current"
     ),
     {
-      heading: "Ready to Play",
+      heading: "Ready to play",
       detail: "Configuration valid",
       errors: [],
       warning: "",

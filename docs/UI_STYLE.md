@@ -5,8 +5,12 @@ when adding pages or controls; avoid styling each feature as a separate product.
 
 - **Hierarchy:** use `PageHeading` for main page titles and one useful description.
   Home may use the larger wordmark and its slogan; play stays a compact toolbar.
-- **Copy:** use sentence case for actions, status messages, and instructions.
-  Preserve proper names such as Chass Gambit, Stockfish, and piece/ability names.
+- **Copy:** use sentence case for actions, toggles, status messages, and
+  instructions ("Clear all", "Enabled only", "None enabled"). Headings, section
+  titles, and field labels use Title Case with short words lowercase ("Turns and
+  Countdowns"). Preserve proper names such as Chass Gambit, Match Analysis,
+  Stockfish, preset names, and piece/ability names. Settings toggles read
+  "Name: On/Off".
   Help text should explain a consequence or constraint, not repeat its label.
 - **Actions:** use the shared `Button`. Solid blue marks the primary next action;
   secondary buttons handle alternatives, text buttons handle small utilities,

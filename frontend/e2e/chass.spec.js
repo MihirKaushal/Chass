@@ -290,7 +290,7 @@ test("fake camera capture stops the media track and opens the editor", async ({ 
   await page.goto("/scanner");
   await page.getByRole("button", { name: "Take a photo" }).click();
   await page.getByRole("button", { name: "Capture photo", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("Crop & Rotate");
+  await expect(page.getByRole("dialog")).toContainText("Crop & rotate");
   expect(await page.evaluate(() => window.testCameraTracks.every((track) => track.readyState === "ended"))).toBe(true);
 });
 
@@ -419,14 +419,14 @@ test("resuming restores Black's auto-flipped view and remembered settings", asyn
   await page.getByRole("menuitem", { name: "Flip board", exact: true }).click();
   await expect(firstSquare).toHaveAttribute("data-row", "0");
   await settings.click();
-  await page.getByRole("menuitemcheckbox", { name: "Match Analysis: Enabled" }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Match Analysis: On" }).click();
   await settings.click();
   await page.getByRole("menuitemcheckbox", { name: "Mute game sounds" }).click();
   await page.reload();
   await expect(firstSquare).toHaveAttribute("data-row", "0");
   await settings.click();
   await expect(page.getByRole("menuitemcheckbox", { name: "Auto flip: Off" })).toBeVisible();
-  await expect(page.getByRole("menuitemcheckbox", { name: "Match Analysis: Disabled" })).toBeVisible();
+  await expect(page.getByRole("menuitemcheckbox", { name: "Match Analysis: Off" })).toBeVisible();
   await expect(page.getByRole("menuitemcheckbox", { name: "Unmute game sounds" })).toBeVisible();
   await page.getByRole("menuitemcheckbox", { name: "Auto flip: Off" }).click();
   await expect(firstSquare).toHaveAttribute("data-row", "7");

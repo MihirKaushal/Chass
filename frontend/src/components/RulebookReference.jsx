@@ -194,7 +194,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
   ));
   const countdownCopy = "Countdowns decrease when the affected player completes a turn. Both players see active timers in the Play sidebar and in piece details.";
   const showCountdowns = (!enabledOnly || enabledTimedEntries)
-    && matchesRulebookSearch(query, "Turns And Countdowns", countdownCopy);
+    && matchesRulebookSearch(query, "Turns and Countdowns", countdownCopy);
   const resultCount = visiblePieces.length
     + Number(showAnalysisEngines)
     + Number(showChessBots)
@@ -240,7 +240,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
                 checked={enabledOnly}
                 onChange={(event) => setEnabledOnly(event.target.checked)}
               />
-              <span>{suppliedDraft ? "Enabled Only" : "Classic Defaults Only"}</span>
+              <span>{suppliedDraft ? "Enabled only" : "Classic defaults only"}</span>
             </label>
             {(query || enabledOnly) ? <small>{resultCount} reference{resultCount === 1 ? "" : "s"} shown</small> : null}
           </div>
@@ -303,7 +303,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
         {!visibleAbilities.length ? <EmptyState className="rulebook-empty">No matching abilities in this configuration.</EmptyState> : null}
       </RulebookSection>
 
-      <RulebookSection title="Turns And Countdowns" description="How timed effects are counted." className="countdown-reference" revealKey={revealKey}>
+      <RulebookSection title="Turns and Countdowns" description="How timed effects are counted." className="countdown-reference" revealKey={revealKey}>
         {showCountdowns
           ? <p>{countdownCopy}</p>
           : <EmptyState className="rulebook-empty">No matching countdown rules in this configuration.</EmptyState>}

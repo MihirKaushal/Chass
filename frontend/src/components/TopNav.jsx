@@ -221,7 +221,7 @@ function TopNav({
               disabled={!matchAnalysisAvailable}
               onClick={() => runSetting(onToggleMatchAnalysis)}
             >
-              Match Analysis: {matchAnalysisAvailable ? (matchAnalysisEnabled ? "Enabled" : "Disabled") : "Unavailable"}
+              Match Analysis: {matchAnalysisAvailable ? (matchAnalysisEnabled ? "On" : "Off") : "Unavailable"}
             </Button>
             <Button size="small" variant="secondary" role="menuitem" onClick={() => runSetting(onFlipBoard)}>
               Flip board

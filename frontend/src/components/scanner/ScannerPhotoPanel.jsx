@@ -195,7 +195,7 @@ function ScannerPhotoPanel({
           onClick={() => setEditorOpen(true)}
         >
           <ScannerIcon name="rotate" />
-          Crop &amp; Rotate
+          Crop &amp; rotate
         </Button>
         <Button
           size="small"
@@ -205,7 +205,7 @@ function ScannerPhotoPanel({
             !serviceAvailable
               ? "Recognition is unavailable. Check the connection status above."
               : !edits
-                ? "Apply Crop & Rotate first, with White at the bottom."
+                ? "Apply Crop & rotate first, with White at the bottom."
                 : undefined
           }
         >

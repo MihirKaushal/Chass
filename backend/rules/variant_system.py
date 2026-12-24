@@ -633,7 +633,7 @@ class VariantActionRules:
                                 "id": f"catapult:{piece.piece_id}:{target_row}:{target_col}",
                                 "actionType": "catapult_projectile",
                                 "owner": color,
-                                "icon": "🎯",
+                                "icon": "◈",
                                 "label": f"Fire at {target.name}",
                                 "boardMarker": "attack",
                                 "description": (
@@ -692,7 +692,7 @@ class VariantActionRules:
                                     "id": f"barricade:{piece.piece_id}:{target_row}:{target_col}",
                                     "actionType": "move_barricade",
                                     "owner": color,
-                                    "icon": "🧱",
+                                    "icon": "▦",
                                     "label": "Move Barricade",
                                     "boardMarker": "move",
                                     "description": (
@@ -1237,14 +1237,14 @@ def public_countdowns(state: GameState) -> list[dict]:
                 (
                     "catapult_ready_turn",
                     "catapult",
-                    "🎯",
+                    "◈",
                     "Catapult Recovery",
                     "Projectile and movement are unavailable while the Catapult resets.",
                 ),
                 (
                     "pacified_until_turn",
                     "pacified",
-                    "🤝",
+                    "⚜",
                     "Pacified",
                     "This piece cannot move, attack, or be captured.",
                 ),
@@ -1314,7 +1314,7 @@ def public_countdowns(state: GameState) -> list[dict]:
                             "id": f"recruit:{piece.piece_id}",
                             "owner": piece.color,
                             "kind": "recruitment",
-                            "icon": "🌀",
+                            "icon": "◉",
                             "label": "Recruitment Contact",
                             "description": (
                                 f"Recruiting {piece.runtime.get('recruit_target_name', 'an enemy')}."
@@ -1344,7 +1344,7 @@ def public_countdowns(state: GameState) -> list[dict]:
                             "id": f"diplomat-contact:{piece.piece_id}:{target_id}",
                             "owner": piece.color,
                             "kind": "diplomat_contact",
-                            "icon": "🤝",
+                            "icon": "⚜",
                             "label": "Diplomatic Contact",
                             "description": f"Maintaining contact with {target.name}.",
                             "remainingTurns": remaining,
