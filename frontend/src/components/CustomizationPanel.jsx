@@ -53,6 +53,7 @@ import {
 import GameBriefing from "./GameBriefing";
 import BotSetupDialog from "./BotSetupDialog";
 import AppLink from "./AppLink";
+import BoardPreview from "./BoardPreview";
 import PieceGlyph from "./PieceGlyph";
 import PieceTooltip from "./PieceTooltip";
 import Button from "./ui/Button";
@@ -1774,7 +1775,7 @@ function CustomizationPanel({ onCreate, initialPreset = "", onModificationChange
               <h3 className="formation-heading">Starting Layout Presets</h3>
               <p className="formation-description">Apply a familiar starting arrangement and its compatible board defaults. Win conditions and other systems remain editable below.</p>
               <div className="mode-preset-grid formation-grid">
-                {catalog.formations.map((formation) => <button type="button" id={`customize-formation-${formation.id}`} key={formation.id} className={configurationBaseline?.formationId === formation.id ? "selected" : ""} onClick={() => applyFormation(formation)}><i>{formation.icon}</i><strong>{formation.name}</strong><small>{formation.summary}</small></button>)}
+                {catalog.formations.map((formation) => <button type="button" id={`customize-formation-${formation.id}`} key={formation.id} className={configurationBaseline?.formationId === formation.id ? "selected" : ""} onClick={() => applyFormation(formation)}><BoardPreview rows={formation.boardRows} cols={formation.boardCols} placements={formation.initialLayout} pieces={catalog.pieces} /><strong>{formation.name}</strong><small>{formation.summary}</small></button>)}
               </div>
             </div>
           </CollapsibleStudioSection>
