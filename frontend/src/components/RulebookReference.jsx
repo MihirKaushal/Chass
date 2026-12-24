@@ -95,7 +95,7 @@ function RulebookSection({
       id={id}
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
-      summary={<div><h3>{heading}</h3><p>{description}</p></div>}
+      summary={<div><h2>{heading}</h2><p>{description}</p></div>}
       summaryClassName="rulebook-section-heading"
       bodyClassName="rulebook-disclosure-body"
     >
@@ -230,7 +230,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search the rules, pieces, engines, or scanner"
+                placeholder="Search the rulebook"
               />
               {query ? <button type="button" onClick={() => setQuery("")} aria-label="Clear rulebook search">Clear</button> : null}
             </label>
@@ -266,7 +266,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
                 </b>
               </summary>
               <p>{effectivePiece.description}</p>
-              <h4>Movement</h4>
+              <h3>Movement</h3>
               <p>{effectivePiece.movement}</p>
               <ConfiguredParameterList
                 parameters={effectivePiece.configuredParameters}
@@ -301,25 +301,25 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
           ))}
         </div>
         {!visibleAbilities.length ? <EmptyState className="rulebook-empty">No matching abilities in this configuration.</EmptyState> : null}
-      </RulebookSection>
-
-      <RulebookSection title="Turns and Countdowns" description="How timed effects are counted." className="countdown-reference" revealKey={revealKey}>
-        {showCountdowns
-          ? <p>{countdownCopy}</p>
-          : <EmptyState className="rulebook-empty">No matching countdown rules in this configuration.</EmptyState>}
+        {showCountdowns ? (
+          <aside className="countdown-reference" aria-labelledby="rulebook-countdowns-title">
+            <h3 id="rulebook-countdowns-title">Turns and Countdowns</h3>
+            <p>{countdownCopy}</p>
+          </aside>
+        ) : null}
       </RulebookSection>
 
       <RulebookSection id="rulebook-custom-rules" title="Custom Rules" description="Optional board-wide systems that work with any compatible match." revealKey={revealKey}>
         {showAffinity ? <div className="rulebook-gambit-copy">
           <div>
-            <h4>Affinity Squares</h4>
+            <h3>Affinity Squares</h3>
             <p>The board marks a configurable group of centered squares, divided equally between both colors.</p>
             <p>Hold the configured number of your assigned squares through the opponent&apos;s turn to earn one command point.</p>
             <p>Spend one point for a Pawn, two to evolve a Pawn, or three for a Rook. A command uses the normal turn and must leave the King safe.</p>
             <p>Marked center squares must begin empty; only Barricades may start there.</p>
           </div>
           <div>
-            <h4>Configuration</h4>
+            <h3>Configuration</h3>
             <p><strong>Affinity squares:</strong> {draft.customRules.affinitySquareCount} total. <DefaultMarker visible={markDefaults} /></p>
             <p><strong>Squares required:</strong> {draft.customRules.affinityControlRequired} per player. <DefaultMarker visible={markDefaults} /></p>
             <p><strong>Command point cap:</strong> {draft.customRules.commandPointCap}. <DefaultMarker visible={markDefaults} /> This limits how many unused points a player may save.</p>
@@ -331,7 +331,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
         {showGambit ? <div className="rulebook-gambit-copy">
           <ol>{catalog.gambit.details.map((detail) => <li key={detail}>{detail}</li>)}</ol>
           <div>
-            <h4>Draft Gambit</h4>
+            <h3>Draft Gambit</h3>
             <ol>{catalog.gambit.draftDetails.map((detail) => <li key={detail}>{detail}</li>)}</ol>
           </div>
         </div> : <EmptyState className="rulebook-empty">No matching Gambit rules in this configuration.</EmptyState>}

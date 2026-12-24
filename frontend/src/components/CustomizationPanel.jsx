@@ -742,17 +742,23 @@ function CollapsibleStudioSection({
       summary={<SectionHeading title={heading} description={description} status={status} />}
       bodyClassName="studio-disclosure-body"
     >
-      <div className="studio-section-actions">
-        <Button
-          variant="secondary"
-          size="small"
-          className="section-reset-button"
-          disabled={!status?.modified}
-          onClick={onReset}
-        >
-          Reset section
-        </Button>
-      </div>
+      {status?.modified ? (
+        <div className="studio-section-actions">
+          <Button
+            variant="secondary"
+            size="small"
+            className="section-reset-button"
+            onClick={(event) => {
+              // The button unmounts once the section matches its baseline, so hand focus to the section heading.
+              const summary = event.currentTarget.closest("details")?.querySelector(":scope > summary");
+              onReset();
+              window.requestAnimationFrame(() => summary?.focus());
+            }}
+          >
+            Reset section
+          </Button>
+        </div>
+      ) : null}
       {children}
     </Disclosure>
   );
@@ -1807,26 +1813,33 @@ function CustomizationPanel({ onCreate, initialPreset = "", onModificationChange
                   <article id={`customize-piece-${piece.type}`} key={piece.type} className={`piece-config-card ${enabled ? "enabled" : ""} ${piece.isCustom ? "custom" : ""}`}>
                     <header><span><PieceGlyph type={piece.type} color="black" symbol={piece.symbols.black || piece.icon} /></span><div><h3>{piece.name}</h3><small>{piece.isCustom ? "Custom Piece" : "Classic Piece"}</small></div><input aria-label={`Enable ${piece.name}`} type="checkbox" checked={enabled} disabled={piece.type === "king"} onChange={(event) => togglePiece(piece.type, event.target.checked)} /></header>
                     <p>{effectivePiece.description}</p><small className="movement-copy">{effectivePiece.movement}</small>
-                    <TunableParameterFields
-                      parameters={piece.tunableParameters}
-                      values={draft.pieceParameters[piece.type]}
-                      disabled={!enabled}
-                      boardRows={draft.boardRows}
-                      boardCols={draft.boardCols}
-                      onChange={(nextValues) => setDraft((current) => ({
-                        ...current,
-                        presetId: "custom",
-                        pieceParameters: {
-                          ...current.pieceParameters,
-                          [piece.type]: nextValues,
-                        },
-                      }))}
-                    />
-                    <div className="piece-config-fields">
-                      <label>Point Value<input type="number" min={numericBounds.pointMin} max={numericBounds.pointMax} step="1" disabled={!enabled} value={draft.pointValues[piece.type]} onChange={(event) => setDraft((current) => normalizeCustomizeNumbers(updatePiecePointValue(current, piece.type, event.target.value, numericBounds.pointMax), catalog.limits))} /></label>
-                      {draft.gambit.enabled && draft.gambit.draftEnabled && piece.type !== "barricade" ? <label>{piece.type === "king" ? "Starting Kings" : "Shared Draft Pool"}<input type="number" min={piece.type === "king" ? 2 : numericBounds.draftPoolCountMin} max={numericBounds.draftPoolCountMaximum} step="1" disabled={!enabled || piece.type === "king"} value={draft.gambit.draftPool[piece.type] ?? 0} onChange={(event) => setDraft((current) => ({ ...current, presetId: "custom", gambit: { ...current.gambit, draftPool: { ...current.gambit.draftPool, [piece.type]: clampWholeNumber(event.target.value, numericBounds.draftPoolCountMin, numericBounds.draftPoolCountMaximum) } } }))} /><small>{piece.type === "king" ? "One King is automatically assigned to each army." : "Total copies available to both players."}</small></label> : null}
-                      {enabled && piece.type === "barricade" ? <label>Starting Walls<input type="number" min={numericBounds.barricadeCountMinimum} max={numericBounds.barricadeCountMaximum} step="1" value={draft.barricadeCount} onChange={(event) => setDraft((current) => ({ ...current, presetId: "custom", barricadeCount: clampWholeNumber(event.target.value, numericBounds.barricadeCountMinimum, numericBounds.barricadeCountMaximum) }))} /></label> : null}
-                    </div>
+                    {enabled ? (
+                      <>
+                        <TunableParameterFields
+                          parameters={piece.tunableParameters}
+                          values={draft.pieceParameters[piece.type]}
+                          boardRows={draft.boardRows}
+                          boardCols={draft.boardCols}
+                          onChange={(nextValues) => setDraft((current) => ({
+                            ...current,
+                            presetId: "custom",
+                            pieceParameters: {
+                              ...current.pieceParameters,
+                              [piece.type]: nextValues,
+                            },
+                          }))}
+                        />
+                        <div className="piece-config-fields">
+                          <label>Point Value<input type="number" min={numericBounds.pointMin} max={numericBounds.pointMax} step="1" value={draft.pointValues[piece.type]} onChange={(event) => setDraft((current) => normalizeCustomizeNumbers(updatePiecePointValue(current, piece.type, event.target.value, numericBounds.pointMax), catalog.limits))} /></label>
+                          {draft.gambit.enabled && draft.gambit.draftEnabled && piece.type !== "barricade" ? <label>{piece.type === "king" ? "Starting Kings" : "Shared Draft Pool"}<input type="number" min={piece.type === "king" ? 2 : numericBounds.draftPoolCountMin} max={numericBounds.draftPoolCountMaximum} step="1" disabled={piece.type === "king"} value={draft.gambit.draftPool[piece.type] ?? 0} onChange={(event) => setDraft((current) => ({ ...current, presetId: "custom", gambit: { ...current.gambit, draftPool: { ...current.gambit.draftPool, [piece.type]: clampWholeNumber(event.target.value, numericBounds.draftPoolCountMin, numericBounds.draftPoolCountMaximum) } } }))} /><small>{piece.type === "king" ? "One King is automatically assigned to each army." : "Total copies available to both players."}</small></label> : null}
+                          {enabled && piece.type === "barricade" ? <label>Starting Walls<input type="number" min={numericBounds.barricadeCountMinimum} max={numericBounds.barricadeCountMaximum} step="1" value={draft.barricadeCount} onChange={(event) => setDraft((current) => ({ ...current, presetId: "custom", barricadeCount: clampWholeNumber(event.target.value, numericBounds.barricadeCountMinimum, numericBounds.barricadeCountMaximum) }))} /></label> : null}
+                        </div>
+                      </>
+                    ) : (
+                      <p className="piece-config-hint">
+                        {piece.tunableParameters?.length ? "Turn it on to adjust its behavior and point value." : "Turn it on to set its point value."}
+                      </p>
+                    )}
                     {enabled && !draft.gambit.enabled ? <div className="piece-color-tools">{piece.type === "barricade" ? <p className="fixed-piece-note"><PieceGlyph type="barricade" color="neutral" symbol={piece.symbols.neutral} /> Starting walls occupy reserved central squares.</p> : ["white", "black"].map((color) => <button type="button" key={color} className={selectedTool?.type === piece.type && selectedTool?.color === color ? "active" : "secondary"} onClick={() => setSelectedTool({ kind: "piece", type: piece.type, color })}><PieceGlyph type={piece.type} color={color} symbol={piece.symbols[color] || piece.icon} /> {title(color)}</button>)}</div> : null}
                   </article>
                 );

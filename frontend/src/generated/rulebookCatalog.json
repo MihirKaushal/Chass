@@ -1181,7 +1181,7 @@
     {
       "id": "check_race",
       "name": "Check Race",
-      "icon": "!",
+      "icon": "\u271a",
       "summary": "Be the first player to check the opposing King the configured number of times. Checkmate also wins."
     }
   ],

@@ -1416,7 +1416,7 @@ VICTORY_MODES: list[dict[str, Any]] = [
     {
         "id": "check_race",
         "name": "Check Race",
-        "icon": "!",
+        "icon": "✚",
         "summary": (
             "Be the first player to check the opposing King the configured number of times. "
             "Checkmate also wins."
