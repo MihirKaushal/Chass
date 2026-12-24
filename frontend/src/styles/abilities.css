@@ -62,7 +62,7 @@
 
 .ability-selection-grid i {
   font-style: normal;
-  font-size: 1.55rem;
+  font-size: var(--text-2xl);
 }
 
 .ability-selection-grid span {
@@ -76,7 +76,7 @@
 
 .ability-selection-grid b {
   color: var(--accent);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .ability-waiting,
@@ -112,7 +112,7 @@
   padding: 0.72rem 1rem;
   color: white;
   background: var(--accent);
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -136,14 +136,14 @@
   border-radius: 50%;
   background: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .panel-helper,
 .empty-panel-copy {
   margin: -0.2rem 0 0.55rem;
   color: var(--ink-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -162,7 +162,7 @@
   margin: 0 0 0.3rem;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
 }
 
@@ -180,7 +180,7 @@
 
 .countdown-groups article > i {
   font-style: normal;
-  font-size: 1.15rem;
+  font-size: var(--text-xl);
 }
 
 .countdown-groups article > span,
@@ -189,12 +189,12 @@
 }
 
 .countdown-groups article strong {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .countdown-groups article small {
   color: var(--ink-muted);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   font-weight: 400;
 }
 
@@ -202,7 +202,7 @@
   color: var(--accent);
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .action-panel details {
@@ -217,7 +217,7 @@
   justify-content: space-between;
   padding: 0.5rem;
   cursor: pointer;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -245,13 +245,13 @@
 .action-option-list button > span {
   grid-column: 1 / -1;
   color: var(--ink-muted);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
 }
 
 .action-option-list button small {
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
 }
 
 .necromancy-action-hint {
@@ -262,7 +262,7 @@
   margin: 0;
   padding: 0.25rem 0.1rem;
   color: var(--ink-muted);
-  font-size: 0.64rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -306,7 +306,7 @@
 .necromancy-piece-cost {
   color: #25674b;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
@@ -356,12 +356,12 @@
 }
 
 .clock-panel b {
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
 }
 
 .clock-panel strong {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .piece-tooltip {
@@ -380,7 +380,7 @@
 
 .tooltip-title i {
   font-style: normal;
-  font-size: 0.95rem;
+  font-size: var(--text-lg);
 }
 
 .piece-tooltip p {
@@ -393,7 +393,7 @@
 .tooltip-runtime > b {
   display: block;
   color: var(--accent-soft);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -539,7 +539,7 @@
     color: var(--deep);
     background: rgba(255, 255, 255, 0.48);
     cursor: pointer;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .play-panel-dock button.active {
@@ -549,7 +549,7 @@
 
   .play-panel-dock button > i {
     font-style: normal;
-    font-size: 1rem;
+    font-size: var(--text-lg);
   }
 
   .play-panel-dock button > span {
@@ -565,7 +565,7 @@
     color: var(--deep);
     background: rgba(99, 179, 237, 0.26);
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: var(--text-xs);
   }
 }
 

@@ -36,7 +36,7 @@
   .scanner-feature-card { animation: none; }
 }
 
-.scanner-feature-card h2 { margin: 0; color: var(--deep); font-size: 1.2rem; }
+.scanner-feature-card h2 { margin: 0; color: var(--deep); font-size: var(--text-xl); }
 .scanner-feature-card p { margin: var(--space-2) 0 0; color: var(--ink-muted); line-height: 1.5; }
 .scanner-feature-card > .ui-button { flex-shrink: 0; margin-left: auto; }
 .scanner-feature-illustration { width: 150px; flex-shrink: 0; }
@@ -73,6 +73,7 @@
 .scanner-performance > summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 700; list-style: none; }
 .scanner-performance > summary::-webkit-details-marker { display: none; }
 .scanner-performance p, .scanner-performance li { font-size: var(--text-md); line-height: 1.6; }
+.scanner-performance h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-lg); }
 .scanner-pipeline-diagram { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; }
 .scanner-pipeline-diagram li { padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--deep); background: var(--panel); }
 .scanner-pipeline-diagram li + li::before { content: "\2192"; margin-right: var(--space-2); color: var(--accent); }
@@ -150,7 +151,7 @@
   color: var(--ink-muted);
 }
 .scanner-alternative-options .piece-glyph {
-  font-size: 1.6rem;
+  font-size: var(--text-2xl);
 }
 .scanner-alternative-options small {
   margin-left: auto;
@@ -519,7 +520,7 @@
 
 .scanner-panel-header h2 {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
   line-height: 1.3;
   letter-spacing: -0.025em;
 }
@@ -569,7 +570,7 @@
 }
 
 .scanner-upload-placeholder > strong {
-  font-size: 1.15rem;
+  font-size: var(--text-xl);
   letter-spacing: -0.02em;
 }
 
@@ -1150,7 +1151,7 @@
   animation: none;
   display: grid;
   place-items: center;
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
   color: var(--deep);
 }
 
@@ -1553,7 +1554,7 @@
   .scanner-palette-piece {
     aspect-ratio: auto;
     min-height: 2rem;
-    font-size: 1.5rem;
+    font-size: var(--text-2xl);
   }
   .scanner-editor-heading {
     display: grid;

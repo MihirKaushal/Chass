@@ -214,7 +214,7 @@
 
 .mode-choice-card h2 {
   margin: 0;
-  font-size: 1.65rem;
+  font-size: var(--text-2xl);
 }
 
 .mode-choice-card p {
@@ -257,7 +257,7 @@
   margin: 1rem 0 0;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .invite-code-form {
@@ -273,7 +273,7 @@
 
 .invite-code-form > label {
   color: rgba(247, 251, 255, 0.76);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -291,7 +291,7 @@
   color: var(--deep);
   background: rgba(255, 255, 255, 0.8);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -413,7 +413,7 @@
 }
 
 .resume-game-link strong {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .resume-game-link span {
@@ -424,7 +424,7 @@
 .resume-game-details > span,
 .resume-game-details > time,
 .resume-game-moves > span {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .resume-game-details > *,

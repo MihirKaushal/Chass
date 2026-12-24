@@ -308,6 +308,8 @@ function ChessBoard({
         width: boardWidth,
         height: boardHeight,
         "--piece-size": `${Math.max(0.58, Math.min(2.35, 18 / Math.max(rows, cols)))}rem`,
+        "--board-rows": rows,
+        "--board-cols": cols,
       }}
     >
       {showCoordinates ? (

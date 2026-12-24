@@ -26,10 +26,13 @@
   /* Typography */
   --font-display: "Space Grotesk", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --text-xs: 0.68rem;
-  --text-sm: 0.78rem;
-  --text-md: 0.9rem;
+  /* Text scale: 12, 13, 14, 16, 20, and 24px. Nothing readable goes below --text-xs. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
   --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
 
   /* Spacing and shape */
   --space-1: 0.25rem;

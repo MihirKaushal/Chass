@@ -59,6 +59,11 @@ textarea:focus-visible {
   min-height: 0;
 }
 
+/* Unstyled <small> would otherwise shrink to an off-scale size relative to its parent. */
+small {
+  font-size: var(--text-xs);
+}
+
 .site-footer {
   width: var(--page-content-width);
   flex-shrink: 0;

@@ -56,7 +56,7 @@
   flex: 1;
   display: grid;
   gap: 0.25rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .invite-code-field input {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-align: center;
@@ -80,7 +80,7 @@
   color: var(--deep);
   background: rgba(255, 255, 255, 0.74);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
 }
 
 .invite-controls small,
@@ -135,7 +135,7 @@
   border-radius: var(--radius-pill);
   background: rgba(26, 54, 93, 0.08);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
 }
 
 .restart-approvals span.approved {
@@ -150,7 +150,7 @@
   color: white;
   background: var(--accent);
   cursor: pointer;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -189,6 +189,8 @@
 .board-grid {
   width: 100%;
   height: 100%;
+  /* Lets pieces size themselves against the real square size on narrow screens. */
+  container-type: size;
   display: grid;
   border: 4px solid var(--deep);
   border-radius: var(--radius-md);
@@ -326,7 +328,7 @@
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: clamp(0.45rem, 1vw, 0.62rem);
-  font-weight: 700;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -349,7 +351,7 @@
   color: #8a5510;
   font-family: var(--font-mono);
   font-size: clamp(0.45rem, 1vw, 0.62rem);
-  font-weight: 800;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -367,7 +369,7 @@
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-size: clamp(0.45rem, 1vw, 0.6rem);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -545,7 +547,7 @@
 .board-effect-badge small {
   color: inherit;
   font-size: 0.48rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .board-effect-badge.effect-pacified {
@@ -577,6 +579,11 @@
 
 .piece {
   font-size: var(--piece-size, 2.1rem);
+  /* The 1.4em ring stays inside its square: 0.64 of the shorter side leaves a small margin. */
+  font-size: min(
+    var(--piece-size, 2.1rem),
+    0.64 * min(100cqi / var(--board-cols, 8), 100cqb / var(--board-rows, 8))
+  );
   line-height: 1;
   color: var(--deep);
   display: inline-grid;
@@ -689,7 +696,7 @@
   border: 1px solid rgba(26, 54, 93, 0.35);
   background: rgba(26, 54, 93, 0.94);
   color: #f7fbff;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   line-height: 1.25;
   display: none;
   z-index: 30;
@@ -720,7 +727,7 @@
 
 .piece-tooltip strong {
   display: block;
-  font-size: 0.74rem;
+  font-size: var(--text-xs);
   margin-bottom: 0.2rem;
 }
 
@@ -770,7 +777,7 @@
   color: white;
   background: var(--accent);
   font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -779,7 +786,7 @@
   height: 2rem;
   border: 2px solid rgba(26, 54, 93, 0.28);
   box-shadow: 0 4px 12px var(--border-subtle);
-  font-size: 0.92rem;
+  font-size: var(--text-md);
 }
 
 .board-marker-guide-trigger:hover,
@@ -821,15 +828,15 @@
   margin-bottom: 0.16rem;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
 
 .board-marker-guide-header h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .board-marker-guide-list {
@@ -854,12 +861,12 @@
 }
 
 .board-marker-guide-list strong {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .board-marker-guide-list small {
   color: var(--ink-muted);
-  font-size: 0.64rem;
+  font-size: var(--text-xs);
   line-height: 1.3;
 }
 
@@ -900,7 +907,7 @@
   border-radius: 9px;
   color: var(--ink-muted);
   background: rgba(99, 179, 237, 0.14);
-  font-size: 0.64rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -913,7 +920,7 @@
   color: white;
   background: var(--accent);
   font-family: var(--font-mono);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .board-marker-guide-tip strong {
@@ -985,7 +992,7 @@
 .match-predictor-heading h3 {
   margin: 0;
   color: var(--deep);
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .match-predictor-heading > b {
@@ -1002,7 +1009,7 @@
   color: white;
   background: var(--deep);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: var(--text-xs);
   line-height: 1.25;
   text-align: center;
   white-space: nowrap;
@@ -1036,8 +1043,8 @@
   margin: 0 0 0.28rem;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1068,7 +1075,7 @@
   align-items: center;
   gap: 0.2rem;
   color: var(--ink-muted);
-  font-size: 0.55rem;
+  font-size: var(--text-xs);
 }
 
 .outcome-labels i {
@@ -1090,7 +1097,7 @@
   grid-column: 1 / -1;
   color: var(--deep);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .predictor-loading-frame {
@@ -1114,7 +1121,7 @@
   grid-column: 1 / -1;
   margin: 0.2rem 0 0;
   color: var(--ink-muted);
-  font-size: 0.63rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -1135,8 +1142,8 @@
   color: white;
   background: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1167,8 +1174,8 @@
   padding: 0.58rem 0 0;
   color: var(--deep);
   cursor: pointer;
-  font-size: 0.7rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 700;
   list-style: none;
 }
 
@@ -1196,7 +1203,7 @@
 .predictor-factors > summary > small {
   grid-column: 1;
   color: var(--ink-muted);
-  font-size: 0.56rem;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -1233,20 +1240,20 @@
 
 .predictor-factor-list header strong {
   color: var(--deep);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .predictor-factor-list header span {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.52rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 
 .predictor-factor-list p {
   margin: 0;
   color: var(--ink-muted);
-  font-size: 0.57rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -1254,7 +1261,7 @@
   justify-content: center;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.53rem;
+  font-size: var(--text-xs);
 }
 
 .predictor-factor-list article > small i {
@@ -1270,7 +1277,7 @@
   color: var(--ink-muted);
   background: rgba(99, 179, 237, 0.12);
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -1328,7 +1335,7 @@
   color: var(--ink-muted);
   background: rgba(26, 54, 93, 0.07);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
   white-space: nowrap;
 }
 
@@ -1375,7 +1382,7 @@
   color: var(--accent-ink);
   background: rgba(43, 108, 176, 0.1);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: var(--text-xs);
   font-style: normal;
   white-space: nowrap;
 }
@@ -1393,13 +1400,13 @@
 .effect-piece-heading .piece-glyph {
   width: 1.4rem;
   height: 1.4rem;
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
 }
 
 .effect-reference-card > p {
   margin: 0;
   color: var(--ink-muted);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -1408,7 +1415,7 @@
   display: grid;
   gap: 0.08rem;
   color: var(--ink-muted);
-  font-size: 0.64rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -1433,7 +1440,7 @@
   padding: 0.3rem 0.38rem;
   border-radius: 6px;
   background: rgba(26, 54, 93, 0.06);
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
 }
 
 .effect-metadata dt {
@@ -1444,7 +1451,7 @@
   margin: 0;
   color: var(--deep);
   font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 600;
   text-align: right;
 }
 
@@ -1492,12 +1499,12 @@
 
 .effect-owner-statuses strong {
   color: var(--deep);
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
 }
 
 .effect-owner-statuses span {
   color: var(--accent-ink);
-  font-weight: 700;
+  font-weight: 500;
   text-align: center;
 }
 
@@ -1513,7 +1520,7 @@
   margin: 0;
   padding: 0.6rem;
   color: var(--ink-muted);
-  font-size: 0.66rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -1525,7 +1532,7 @@
 }
 
 .captured-glyphs .piece-glyph {
-  font-size: 1.3rem;
+  font-size: var(--text-xl);
 }
 
 .clock-readout {
@@ -1551,12 +1558,12 @@
 }
 
 .clock-readout b {
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
 }
 
 .clock-readout strong {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .panel-section {
@@ -1565,7 +1572,7 @@
 
 .panel-section h3 {
   margin: 0 0 0.45rem;
-  font-size: 1rem;
+  font-size: var(--text-lg);
 }
 
 .rule-list,
@@ -1591,7 +1598,7 @@
 .rule-list small,
 .history-section small {
   color: var(--ink-muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .history-move-heading {
@@ -1600,15 +1607,15 @@
 }
 
 .history-move-heading strong {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .history-move-heading em {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .history-load-button {
@@ -1620,8 +1627,8 @@
   color: var(--deep);
   background: rgba(99, 179, 237, 0.16);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -1648,7 +1655,7 @@
 
 .move-explanation {
   margin: 0 0 0.6rem;
-  font-size: 0.88rem;
+  font-size: var(--text-md);
   color: rgba(26, 54, 93, 0.82);
 }
 
@@ -1660,13 +1667,13 @@
 
 .captures-row p {
   margin: 0.2rem 0 0;
-  font-size: 1.2rem;
+  font-size: var(--text-xl);
 }
 
 .state-summary {
   display: grid;
   gap: 0.3rem;
-  font-size: 0.88rem;
+  font-size: var(--text-md);
 }
 
 .state-summary > span {
@@ -1694,7 +1701,7 @@
 
 .dominion-readout > small {
   color: var(--ink-muted);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -1715,17 +1722,17 @@
 .dominion-readout b,
 .dominion-readout em {
   font-style: normal;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
 }
 
 .dominion-readout em {
   font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dominion-readout span small {
   color: var(--ink-muted);
-  font-size: 0.58rem;
+  font-size: var(--text-xs);
 }
 
 .customization-panel {
@@ -1802,7 +1809,7 @@
   color: var(--deep);
   font-family: var(--font-mono);
   font-size: 1.7rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .draft-turn-seal.black {
@@ -1850,7 +1857,7 @@
   border-radius: var(--radius-pill);
   background: rgba(99, 179, 237, 0.16);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
   text-transform: uppercase;
 }
 
@@ -1875,7 +1882,7 @@
   border: 1px solid rgba(43, 108, 176, 0.28);
   border-radius: var(--radius-sm);
   background: rgba(245, 230, 202, 0.78);
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
 }
 
 .draft-army-pieces > small {
@@ -1893,7 +1900,7 @@
   padding: 0.3rem 0.45rem;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.42);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
 }
 
 .draft-army-card footer .complete {
@@ -1954,7 +1961,7 @@
   border-radius: 9px;
   background: rgba(245, 230, 202, 0.88);
   color: var(--deep);
-  font-size: 1.6rem;
+  font-size: var(--text-2xl);
 }
 
 .draft-pool-piece > span:nth-child(2) {
@@ -1963,12 +1970,12 @@
 }
 
 .draft-pool-piece small {
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .draft-pool-piece > b {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .draft-lock-row {
@@ -1981,7 +1988,7 @@
   max-width: 680px;
   margin: 0;
   color: var(--ink-muted);
-  font-size: 0.76rem;
+  font-size: var(--text-xs);
   line-height: 1.45;
 }
 
@@ -1998,7 +2005,7 @@
 
   .draft-turn-seal {
     width: 54px;
-    font-size: 1.2rem;
+    font-size: var(--text-xl);
   }
 
   .draft-lock-row {
@@ -2047,7 +2054,7 @@
   max-width: 560px;
   margin: 0;
   color: var(--ink-muted);
-  font-size: 0.86rem;
+  font-size: var(--text-md);
 }
 
 .deployment-status-row {
@@ -2065,7 +2072,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.48);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .deployment-seat.ready {
@@ -2097,7 +2104,7 @@
   gap: 0.75rem;
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: var(--text-xs);
 }
 
 .affinity-legend span {
@@ -2165,7 +2172,7 @@
 }
 
 .command-heading-copy > strong {
-  font-size: 1.15rem;
+  font-size: var(--text-xl);
   transition: color 160ms ease;
 }
 
@@ -2211,7 +2218,7 @@
 .war-chest-heading h2,
 .command-heading h2 {
   margin: 0.15rem 0 0;
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
 }
 
 .budget-dial {
@@ -2227,13 +2234,13 @@
 
 .budget-dial strong {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   line-height: 1;
 }
 
 .budget-dial span {
   color: var(--ink-muted);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
 }
 
 .gambit-waiting-note,
@@ -2244,7 +2251,7 @@
   border: 1px solid rgba(43, 108, 176, 0.25);
   border-radius: var(--radius-control);
   background: rgba(99, 179, 237, 0.13);
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 
@@ -2299,7 +2306,7 @@
 }
 
 .war-piece-symbol {
-  font-size: 1.65rem;
+  font-size: var(--text-2xl);
   line-height: 1;
 }
 
@@ -2309,14 +2316,14 @@
 }
 
 .war-piece-copy strong {
-  font-size: 0.78rem;
+  font-size: var(--text-xs);
 }
 
 .war-piece-copy small,
 .war-piece-cap {
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: var(--text-xs);
 }
 
 .war-piece-copy small em {
@@ -2324,7 +2331,7 @@
   margin-top: 0.08rem;
   color: var(--danger);
   font-style: normal;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.015em;
 }
 
@@ -2344,12 +2351,12 @@
 }
 
 .army-totals span {
-  font-size: 0.66rem;
+  font-size: var(--text-xs);
 }
 
 .army-totals strong {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .deployment-checklist {
@@ -2361,20 +2368,20 @@
 
 .deployment-checklist h3 {
   margin: 0 0 0.4rem;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .deployment-checklist ul {
   margin: 0;
   padding-left: 1rem;
   color: #713c12;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .deployment-valid {
   margin: 0;
   color: var(--success);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 
@@ -2448,7 +2455,7 @@
   background: var(--accent-soft);
   font-family: var(--font-mono);
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .gambit-handoff-card h1 {
@@ -2499,8 +2506,8 @@
   border-radius: var(--radius-pill);
   background: rgba(99, 179, 237, 0.13);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: var(--text-xs);
+  font-weight: 600;
   line-height: 1;
   white-space: nowrap;
 }
@@ -2525,12 +2532,12 @@
 }
 
 .affinity-readout strong {
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .affinity-readout span {
   color: var(--ink-muted);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -2568,7 +2575,7 @@
   border-radius: 6px;
   background: var(--accent);
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: var(--text-xs);
 }
 
 .power-copy {
@@ -2577,7 +2584,7 @@
 }
 
 .power-copy strong {
-  font-size: 0.84rem;
+  font-size: var(--text-md);
 }
 
 .power-copy small {
@@ -2587,14 +2594,14 @@
 
 .power-copy span {
   color: var(--ink-muted);
-  font-size: 0.67rem;
+  font-size: var(--text-xs);
   line-height: 1.3;
 }
 
 .power-uses {
   color: var(--ink-muted);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: var(--text-xs);
 }
 
 .evolve-choice {
@@ -2602,7 +2609,7 @@
   align-items: center;
   gap: 0.35rem;
   margin-top: 0.6rem;
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .evolve-choice button {
@@ -2623,7 +2630,7 @@
 .power-instruction {
   margin: 0.65rem 0 0;
   color: #713c12;
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   line-height: 1.35;
 }
 
@@ -2782,16 +2789,31 @@
     grid-template-columns: 1fr auto;
   }
 
+  /* One compact row of section links keeps the board higher on phones. */
   .tab-nav {
     grid-column: 1 / -1;
     justify-self: stretch;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.2rem;
+    padding: 0.25rem;
     border-radius: var(--radius-control);
   }
 
   .tab-nav :is(button, a) {
     flex: 1;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .top-nav .brand-button strong {
+    font-size: 1.5rem;
+  }
+
+  .top-nav .brand-button span {
+    display: none;
   }
 
   .play-settings {
@@ -2839,5 +2861,12 @@
 
   .war-chest-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Below 360px the four links no longer fit on one row. */
+@media (max-width: 359px) {
+  .tab-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

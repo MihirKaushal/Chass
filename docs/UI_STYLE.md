@@ -12,6 +12,12 @@ when adding pages or controls; avoid styling each feature as a separate product.
   Stockfish, preset names, and piece/ability names. Settings toggles read
   "Name: On/Off".
   Help text should explain a consequence or constraint, not repeat its label.
+- **Type:** use the `--text-xs` to `--text-2xl` tokens (12, 13, 14, 16, 20, and
+  24px); only page titles and the wordmark go larger. Nothing readable goes below
+  12px; board coordinates and on-square markers are the exception. The fonts
+  load Space Grotesk 400/500/700 and IBM Plex Mono 400/600, so use only those
+  weights: 700 for headings and names, 500 for labels and secondary controls,
+  400 for body text, and 600 for mono values and badges.
 - **Actions:** use the shared `Button`. Solid blue marks the primary next action;
   secondary buttons handle alternatives, text buttons handle small utilities,
   and danger styling marks destructive actions. Selection color is separate
