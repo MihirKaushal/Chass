@@ -5,9 +5,10 @@
   padding: clamp(1rem, 4vw, 3rem);
 }
 
-/* Home shares the inner pages' frame: section links top-left, then the page panel. */
+/* Home shares the inner pages' frame (section links top-left, then the page panel),
+   but stays a little narrower than the other pages. */
 .home-page .landing-shell {
-  width: var(--page-content-width);
+  width: min(1200px, var(--page-content-width));
   min-height: 0;
   display: block;
   margin: 0 auto;
