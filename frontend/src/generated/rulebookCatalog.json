@@ -19,7 +19,32 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "pawn"
+      "visualKey": "pawn",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -2,
+            0,
+            "move"
+          ],
+          [
+            -1,
+            -1,
+            "capture"
+          ],
+          [
+            -1,
+            0,
+            "move"
+          ],
+          [
+            -1,
+            1,
+            "capture"
+          ]
+        ]
+      }
     },
     {
       "type": "rook",
@@ -39,7 +64,92 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "rook"
+      "visualKey": "rook",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -4,
+            0,
+            "both"
+          ],
+          [
+            -3,
+            0,
+            "both"
+          ],
+          [
+            -2,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            0,
+            -4,
+            "both"
+          ],
+          [
+            0,
+            -3,
+            "both"
+          ],
+          [
+            0,
+            -2,
+            "both"
+          ],
+          [
+            0,
+            -1,
+            "both"
+          ],
+          [
+            0,
+            1,
+            "both"
+          ],
+          [
+            0,
+            2,
+            "both"
+          ],
+          [
+            0,
+            3,
+            "both"
+          ],
+          [
+            0,
+            4,
+            "both"
+          ],
+          [
+            1,
+            0,
+            "both"
+          ],
+          [
+            2,
+            0,
+            "both"
+          ],
+          [
+            3,
+            0,
+            "both"
+          ],
+          [
+            4,
+            0,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "knight",
@@ -59,7 +169,52 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "knight"
+      "visualKey": "knight",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -2,
+            -1,
+            "both"
+          ],
+          [
+            -2,
+            1,
+            "both"
+          ],
+          [
+            -1,
+            -2,
+            "both"
+          ],
+          [
+            -1,
+            2,
+            "both"
+          ],
+          [
+            1,
+            -2,
+            "both"
+          ],
+          [
+            1,
+            2,
+            "both"
+          ],
+          [
+            2,
+            -1,
+            "both"
+          ],
+          [
+            2,
+            1,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "bishop",
@@ -79,7 +234,92 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "bishop"
+      "visualKey": "bishop",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -4,
+            -4,
+            "both"
+          ],
+          [
+            -4,
+            4,
+            "both"
+          ],
+          [
+            -3,
+            -3,
+            "both"
+          ],
+          [
+            -3,
+            3,
+            "both"
+          ],
+          [
+            -2,
+            -2,
+            "both"
+          ],
+          [
+            -2,
+            2,
+            "both"
+          ],
+          [
+            -1,
+            -1,
+            "both"
+          ],
+          [
+            -1,
+            1,
+            "both"
+          ],
+          [
+            1,
+            -1,
+            "both"
+          ],
+          [
+            1,
+            1,
+            "both"
+          ],
+          [
+            2,
+            -2,
+            "both"
+          ],
+          [
+            2,
+            2,
+            "both"
+          ],
+          [
+            3,
+            -3,
+            "both"
+          ],
+          [
+            3,
+            3,
+            "both"
+          ],
+          [
+            4,
+            -4,
+            "both"
+          ],
+          [
+            4,
+            4,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "queen",
@@ -99,7 +339,172 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "queen"
+      "visualKey": "queen",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -4,
+            -4,
+            "both"
+          ],
+          [
+            -4,
+            0,
+            "both"
+          ],
+          [
+            -4,
+            4,
+            "both"
+          ],
+          [
+            -3,
+            -3,
+            "both"
+          ],
+          [
+            -3,
+            0,
+            "both"
+          ],
+          [
+            -3,
+            3,
+            "both"
+          ],
+          [
+            -2,
+            -2,
+            "both"
+          ],
+          [
+            -2,
+            0,
+            "both"
+          ],
+          [
+            -2,
+            2,
+            "both"
+          ],
+          [
+            -1,
+            -1,
+            "both"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            1,
+            "both"
+          ],
+          [
+            0,
+            -4,
+            "both"
+          ],
+          [
+            0,
+            -3,
+            "both"
+          ],
+          [
+            0,
+            -2,
+            "both"
+          ],
+          [
+            0,
+            -1,
+            "both"
+          ],
+          [
+            0,
+            1,
+            "both"
+          ],
+          [
+            0,
+            2,
+            "both"
+          ],
+          [
+            0,
+            3,
+            "both"
+          ],
+          [
+            0,
+            4,
+            "both"
+          ],
+          [
+            1,
+            -1,
+            "both"
+          ],
+          [
+            1,
+            0,
+            "both"
+          ],
+          [
+            1,
+            1,
+            "both"
+          ],
+          [
+            2,
+            -2,
+            "both"
+          ],
+          [
+            2,
+            0,
+            "both"
+          ],
+          [
+            2,
+            2,
+            "both"
+          ],
+          [
+            3,
+            -3,
+            "both"
+          ],
+          [
+            3,
+            0,
+            "both"
+          ],
+          [
+            3,
+            3,
+            "both"
+          ],
+          [
+            4,
+            -4,
+            "both"
+          ],
+          [
+            4,
+            0,
+            "both"
+          ],
+          [
+            4,
+            4,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "king",
@@ -119,7 +524,52 @@
       "ruleTemplates": [],
       "tunableParameters": [],
       "configuredParameters": [],
-      "visualKey": "king"
+      "visualKey": "king",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -1,
+            -1,
+            "both"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            1,
+            "both"
+          ],
+          [
+            0,
+            -1,
+            "both"
+          ],
+          [
+            0,
+            1,
+            "both"
+          ],
+          [
+            1,
+            -1,
+            "both"
+          ],
+          [
+            1,
+            0,
+            "both"
+          ],
+          [
+            1,
+            1,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "maharani",
@@ -168,7 +618,212 @@
           "value": 1
         }
       ],
-      "visualKey": "maharani"
+      "visualKey": "maharani",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -4,
+            -4,
+            "both"
+          ],
+          [
+            -4,
+            0,
+            "both"
+          ],
+          [
+            -4,
+            4,
+            "both"
+          ],
+          [
+            -3,
+            -3,
+            "both"
+          ],
+          [
+            -3,
+            0,
+            "both"
+          ],
+          [
+            -3,
+            3,
+            "both"
+          ],
+          [
+            -2,
+            -2,
+            "both"
+          ],
+          [
+            -2,
+            -1,
+            "both"
+          ],
+          [
+            -2,
+            0,
+            "both"
+          ],
+          [
+            -2,
+            1,
+            "both"
+          ],
+          [
+            -2,
+            2,
+            "both"
+          ],
+          [
+            -1,
+            -2,
+            "both"
+          ],
+          [
+            -1,
+            -1,
+            "both"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            1,
+            "both"
+          ],
+          [
+            -1,
+            2,
+            "both"
+          ],
+          [
+            0,
+            -4,
+            "both"
+          ],
+          [
+            0,
+            -3,
+            "both"
+          ],
+          [
+            0,
+            -2,
+            "both"
+          ],
+          [
+            0,
+            -1,
+            "both"
+          ],
+          [
+            0,
+            1,
+            "both"
+          ],
+          [
+            0,
+            2,
+            "both"
+          ],
+          [
+            0,
+            3,
+            "both"
+          ],
+          [
+            0,
+            4,
+            "both"
+          ],
+          [
+            1,
+            -2,
+            "both"
+          ],
+          [
+            1,
+            -1,
+            "both"
+          ],
+          [
+            1,
+            0,
+            "both"
+          ],
+          [
+            1,
+            1,
+            "both"
+          ],
+          [
+            1,
+            2,
+            "both"
+          ],
+          [
+            2,
+            -2,
+            "both"
+          ],
+          [
+            2,
+            -1,
+            "both"
+          ],
+          [
+            2,
+            0,
+            "both"
+          ],
+          [
+            2,
+            1,
+            "both"
+          ],
+          [
+            2,
+            2,
+            "both"
+          ],
+          [
+            3,
+            -3,
+            "both"
+          ],
+          [
+            3,
+            0,
+            "both"
+          ],
+          [
+            3,
+            3,
+            "both"
+          ],
+          [
+            4,
+            -4,
+            "both"
+          ],
+          [
+            4,
+            0,
+            "both"
+          ],
+          [
+            4,
+            4,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "catapult",
@@ -293,7 +948,57 @@
           "value": 4
         }
       ],
-      "visualKey": "catapult"
+      "visualKey": "catapult",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -3,
+            -3,
+            "capture"
+          ],
+          [
+            -3,
+            0,
+            "capture"
+          ],
+          [
+            -3,
+            3,
+            "capture"
+          ],
+          [
+            -2,
+            -2,
+            "capture"
+          ],
+          [
+            -2,
+            0,
+            "capture"
+          ],
+          [
+            -2,
+            2,
+            "capture"
+          ],
+          [
+            -1,
+            -1,
+            "move"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            1,
+            "move"
+          ]
+        ]
+      }
     },
     {
       "type": "barricade",
@@ -476,7 +1181,42 @@
           "value": 5
         }
       ],
-      "visualKey": "hypnotizer"
+      "visualKey": "hypnotizer",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -2,
+            0,
+            "move"
+          ],
+          [
+            -1,
+            0,
+            "move"
+          ],
+          [
+            0,
+            -2,
+            "move"
+          ],
+          [
+            0,
+            -1,
+            "move"
+          ],
+          [
+            0,
+            1,
+            "move"
+          ],
+          [
+            0,
+            2,
+            "move"
+          ]
+        ]
+      }
     },
     {
       "type": "diplomat",
@@ -586,7 +1326,52 @@
           "value": 5
         }
       ],
-      "visualKey": "diplomat"
+      "visualKey": "diplomat",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -1,
+            -1,
+            "move"
+          ],
+          [
+            -1,
+            0,
+            "move"
+          ],
+          [
+            -1,
+            1,
+            "move"
+          ],
+          [
+            0,
+            -1,
+            "move"
+          ],
+          [
+            0,
+            1,
+            "move"
+          ],
+          [
+            1,
+            -1,
+            "move"
+          ],
+          [
+            1,
+            0,
+            "move"
+          ],
+          [
+            1,
+            1,
+            "move"
+          ]
+        ]
+      }
     },
     {
       "type": "cannibal",
@@ -677,7 +1462,52 @@
           "value": 5
         }
       ],
-      "visualKey": "cannibal"
+      "visualKey": "cannibal",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -1,
+            -1,
+            "move"
+          ],
+          [
+            -1,
+            0,
+            "move"
+          ],
+          [
+            -1,
+            1,
+            "move"
+          ],
+          [
+            0,
+            -1,
+            "move"
+          ],
+          [
+            0,
+            1,
+            "move"
+          ],
+          [
+            1,
+            -1,
+            "both"
+          ],
+          [
+            1,
+            0,
+            "both"
+          ],
+          [
+            1,
+            1,
+            "both"
+          ]
+        ]
+      }
     },
     {
       "type": "elephant",
@@ -770,7 +1600,72 @@
           "value": 1
         }
       ],
-      "visualKey": "elephant"
+      "visualKey": "elephant",
+      "movementDiagram": {
+        "radius": 4,
+        "squares": [
+          [
+            -4,
+            0,
+            "move"
+          ],
+          [
+            -3,
+            0,
+            "move"
+          ],
+          [
+            -2,
+            0,
+            "both"
+          ],
+          [
+            -1,
+            0,
+            "both"
+          ],
+          [
+            0,
+            -4,
+            "move"
+          ],
+          [
+            0,
+            -3,
+            "move"
+          ],
+          [
+            0,
+            -2,
+            "both"
+          ],
+          [
+            0,
+            -1,
+            "both"
+          ],
+          [
+            0,
+            1,
+            "both"
+          ],
+          [
+            0,
+            2,
+            "both"
+          ],
+          [
+            0,
+            3,
+            "move"
+          ],
+          [
+            0,
+            4,
+            "move"
+          ]
+        ]
+      }
     }
   ],
   "specialAbilities": [

@@ -146,6 +146,52 @@ function useRulebookSectionBar(heroNavRef, barRef) {
   return { pinned, activeId, chooseSection };
 }
 
+const DIAGRAM_MARKS = {
+  both: "Move or capture",
+  move: "Move only",
+  capture: "Capture only",
+};
+
+// Squares come from the Rule Engine at export time: a lone White piece on an empty board, default settings.
+function MovementDiagram({ piece }) {
+  const diagram = piece.movementDiagram;
+  if (!diagram?.squares?.length) return null;
+  const { radius } = diagram;
+  const size = radius * 2 + 1;
+  const marks = new Map(diagram.squares.map(([row, col, kind]) => [`${row},${col}`, kind]));
+  const kinds = Object.keys(DIAGRAM_MARKS).filter((kind) => diagram.squares.some((square) => square[2] === kind));
+  const cells = [];
+  for (let row = -radius; row <= radius; row += 1) {
+    for (let col = -radius; col <= radius; col += 1) {
+      const kind = marks.get(`${row},${col}`);
+      const center = row === 0 && col === 0;
+      cells.push(
+        <span key={`${row},${col}`} className={(row + col) % 2 === 0 ? "light" : "dark"} data-mark={kind}>
+          {center ? <PieceGlyph type={piece.type} color="white" symbol={piece.symbols?.white || piece.icon} /> : null}
+        </span>
+      );
+    }
+  }
+  return (
+    <figure className="movement-diagram">
+      <div
+        className="movement-diagram-board"
+        style={{ "--diagram-size": size }}
+        role="img"
+        aria-label={`${piece.name} movement on an empty board: ${diagram.squares.length} reachable squares within ${radius} of its start. White moves up.`}
+      >
+        {cells}
+      </div>
+      <figcaption>
+        {kinds.map((kind) => (
+          <span key={kind}><i data-mark={kind} aria-hidden="true" />{DIAGRAM_MARKS[kind]}</span>
+        ))}
+        <small>Empty board, default settings; White moves up.</small>
+      </figcaption>
+    </figure>
+  );
+}
+
 function linkedToSection(id) {
   return Boolean(id) && typeof window !== "undefined" && window.location.hash === `#${id}`;
 }
@@ -371,6 +417,7 @@ function RulebookReference({ catalog, draft: suppliedDraft, predictorProfile = n
               <p>{effectivePiece.description}</p>
               <h3>Movement</h3>
               <p>{effectivePiece.movement}</p>
+              <MovementDiagram piece={effectivePiece} />
               <ConfiguredParameterList
                 parameters={effectivePiece.configuredParameters}
                 markDefaults={markDefaults}
